@@ -478,6 +478,8 @@ def stream_chat_completions(
                     )
                     if tc.get("id"):
                         slot["id"] = tc["id"]
+                    if tc.get("extra_content"):
+                        slot["extra_content"] = tc["extra_content"]
                     fn = tc.get("function") or {}
                     if fn.get("name"):
                         slot["function"]["name"] = fn["name"]

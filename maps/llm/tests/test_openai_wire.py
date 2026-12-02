@@ -123,6 +123,28 @@ def _serve(monkeypatch) -> list[dict]:
     return sent
 
 
+def test_a_tool_call_s_thought_signature_rides_the_next_request(monkeypatch) -> None:
+    """Neon's call carries ``extra_content.google.thought_signature``; the replayed assistant
+    turn sends it back, so the model keeps the reasoning behind the call it made."""
+    sig = {"google": {"thought_signature": "AY89a19C"}}
+    sent: list[dict] = []
+
+    def _fake(url, api_key, *, workdir=None, routing_key=None, endpoint=None, **kwargs):
+        sent.append(kwargs)
+        return {"choices": [{"finish_reason": "tool_calls", "message": {"content": None, "tool_calls": [
+            {"id": "c1", "type": "function", "function": {"name": "run", "arguments": "{}"},
+             "extra_content": sig}]}}]}
+
+    monkeypatch.setattr(reasoner, "chat_completions_raw", _fake)
+    r = Reasoner(endpoint_spec=replace(TEST_SPEC, model_id=NEON, tokenizer_name="google/gemma-4-26B-A4B-it"))
+    r.append_user("find the truck")
+    r.step_tool_call([{"type": "function", "function": {"name": "run"}}])
+    r.append_tool_result("c1", "run", "ok")
+    r.step_tool_call([{"type": "function", "function": {"name": "run"}}])
+    replayed = [m for m in sent[1]["messages"] if m["role"] == "assistant"][-1]
+    assert replayed["tool_calls"][0]["extra_content"] == sig
+
+
 def test_the_reasoner_s_request_is_the_openai_shape(monkeypatch) -> None:
     sent = _serve(monkeypatch)
     r = Reasoner(endpoint_spec=GPT_SPEC, seed=7, reasoning_effort="medium")

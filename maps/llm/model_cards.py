@@ -94,11 +94,8 @@ CARDS: dict[str, dict[str, Any]] = {
     # accepts any `reasoning_effort` string unchecked, so the rungs below are
     # the ones Artificial Analysis scores Neon at, not a list the gateway
     # declares; the gateway forwards the rung (low and xhigh think for
-    # different lengths on the same problem).
-    # ponytail: a replayed tool call carries {id, type, function} only, so the
-    # call's `extra_content.google.thought_signature` is dropped; the gateway
-    # accepts the turn without it. Keep `extra_content` on the replayed call if
-    # Neon's multi-turn reasoning reads worse than its single-turn.
+    # different lengths on the same problem). Each tool call's
+    # `extra_content.google.thought_signature` rides the replayed call.
     "gemini-4-neon-withtools": {"tokenizer": "google/gemma-4-26B-A4B-it", "wire": "openai",
                                 "efforts": ("low", "medium", "high", "xhigh"), "reasoning_apart": True},
 }

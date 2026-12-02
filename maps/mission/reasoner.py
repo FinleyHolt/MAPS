@@ -253,6 +253,8 @@ class Reasoner:
         text = msg.get("content") or ""
         finish_reason = str(choice.get("finish_reason") or "")
         # An unknown tool name stays on history: the loop answers its id.
+        # A provider's extra_content (Gemini's thought_signature) rides the replayed
+        # call: it is the reasoning context the model reads back on its next turn.
         calls = [_normalize_tool_call_arguments({
             "id": tc.get("id"),
             "type": tc.get("type") or "function",
@@ -260,6 +262,7 @@ class Reasoner:
                 "name": tc.get("function", {}).get("name", ""),
                 "arguments": tc.get("function", {}).get("arguments", ""),
             },
+            **({"extra_content": tc["extra_content"]} if tc.get("extra_content") else {}),
         }) for tc in (msg.get("tool_calls") or [])]
         # raised before the append, so a collapse never reaches the prefix
         degenerate = _degenerate_reason(

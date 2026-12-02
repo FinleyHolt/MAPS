@@ -252,6 +252,39 @@ def test_a_stream_s_usage_is_kept_whichever_chunk_carries_it(monkeypatch, usage_
     assert out["model"] == "m-0901"
 
 
+def test_a_streamed_tool_call_keeps_the_provider_s_extra_content(monkeypatch) -> None:
+    """Gemini streams each tool call with ``extra_content.google.thought_signature``, the
+    reasoning context its next turn reads back; the reassembled call carries it whole."""
+    sig = {"google": {"thought_signature": "AY89a19C"}}
+    sse = (b'data: {"choices":[{"delta":{"role":"assistant","tool_calls":[{"index":0,"id":"c1",'
+           b'"type":"function","function":{"name":"run","arguments":"{}"},'
+           b'"extra_content":{"google":{"thought_signature":"AY89a19C"}}}]}}]}\n\n'
+           b'data: {"choices":[{"delta":{},"finish_reason":"tool_calls"}]}\n\ndata: [DONE]\n\n')
+    real = httpx.Client
+    mock = httpx.MockTransport(lambda _r: httpx.Response(200, content=sse))
+    monkeypatch.setattr(httpx, "Client", lambda **kw: real(transport=mock, **kw))
+    out = http_mod.stream_chat_completions("http://e/v1/chat/completions", {}, {}, timeout=5.0)
+    call = out["choices"][0]["message"]["tool_calls"][0]
+    assert call["extra_content"] == sig and call["function"]["name"] == "run"
+
+
+def test_parallel_calls_keep_the_signature_on_the_call_that_carried_it(monkeypatch) -> None:
+    """Gemini signs only the first of a parallel set and indexes each call; the signature stays
+    on that call and the others carry none."""
+    sse = (b'data: {"choices":[{"delta":{"tool_calls":[{"index":0,"id":"a","type":"function",'
+           b'"function":{"name":"fly","arguments":"{\\"x\\":1}"},"extra_content":{"google":{"thought_signature":"S"}}}]}}]}\n\n'
+           b'data: {"choices":[{"delta":{"tool_calls":[{"index":1,"id":"b","type":"function",'
+           b'"function":{"name":"fly","arguments":"{\\"x\\":2}"}}]}}]}\n\n'
+           b'data: {"choices":[{"delta":{},"finish_reason":"tool_calls"}]}\n\ndata: [DONE]\n\n')
+    real = httpx.Client
+    mock = httpx.MockTransport(lambda _r: httpx.Response(200, content=sse))
+    monkeypatch.setattr(httpx, "Client", lambda **kw: real(transport=mock, **kw))
+    out = http_mod.stream_chat_completions("http://e/v1/chat/completions", {}, {}, timeout=5.0)
+    a, b = out["choices"][0]["message"]["tool_calls"]
+    assert (a["id"], a["function"]["arguments"], a["extra_content"]) == ("a", '{"x":1}', {"google": {"thought_signature": "S"}})
+    assert (b["id"], b["function"]["arguments"]) == ("b", '{"x":2}') and "extra_content" not in b
+
+
 def test_an_empty_delta_stream_is_logged_as_one_not_as_a_timeout(monkeypatch, caplog) -> None:
     """A hung generation (only empty deltas) raises ReadTimeout like a read timeout, but its log line
     names the empty stream instead of telling the operator to raise the reasoner timeout."""
