@@ -20,6 +20,7 @@ from maps.mission.reasoner import Reasoner
 from maps.mission.tests.fakes import TEST_SPEC, jpeg
 
 GPT = "gpt-5.6-sol"
+NEON = "gemini-4-neon-withtools"
 GPT_SPEC = replace(TEST_SPEC, model_id=GPT, tokenizer_name="openai/gpt-oss-120b")
 
 
@@ -39,9 +40,40 @@ def _offline_tokenizer(monkeypatch) -> None:
     monkeypatch.setattr(compactor, "load_tokenizer", lambda _model, _tokenizer_name="": _Tok())
 
 
-def test_the_card_is_the_one_an_openai_wire_reader_keys_on() -> None:
-    """VACUITY FLOOR: every branch below keys on this one row; without it they test nothing."""
-    assert [a for a, c in CARDS.items() if c.get("wire") == "openai"] == [GPT]
+def test_the_cards_are_the_ones_an_openai_wire_reader_keys_on() -> None:
+    """VACUITY FLOOR: every branch below keys on these rows; without them they test nothing."""
+    assert [a for a, c in CARDS.items() if c.get("wire") == "openai"] == [GPT, NEON]
+    assert [a for a, c in CARDS.items() if c.get("reasoning_apart")] == [NEON]
+
+
+def test_neon_takes_the_rungs_its_card_names_and_sends_no_envelope() -> None:
+    for rung in ("low", "medium", "high", "xhigh"):
+        check_effort(NEON, rung)
+    for raw in ("none", "max", "0.9"):
+        with pytest.raises(ValueError, match="is not one"):
+            check_effort(NEON, raw)
+    arm = from_environ({"SEARCH_SAMPLING_REASONING_EFFORT": "xhigh"}).sampling
+    # the gateway answers presence_penalty with a 400, so no sampling key may ride
+    assert sampling_kwargs(NEON, sampling=arm) == {"reasoning_effort": "xhigh"}
+
+
+def test_reasoning_counted_apart_is_added_back_into_the_generated_tokens(tmp_path: Path) -> None:
+    """genai.mil reports prompt 11,705 + completion 21 + reasoning 50 = total 11,776: the
+    block's completion_tokens is everything Neon generated, its total is the provider's."""
+    llm = tmp_path / "flight" / "llm"
+    llm.mkdir(parents=True)
+    records = [
+        {"kind": "params", "sha": "p", "params": {"model": NEON, "tools": []}},
+        {"kind": "request", "request_id": "r1", "created_at": 1.0},
+        {"kind": "response", "request_id": "r1", "ts": 2.0, "response": {
+            "model": NEON, "choices": [{"message": {"role": "assistant", "content": None}}],
+            "usage": {"prompt_tokens": 11705, "completion_tokens": 21, "total_tokens": 11776,
+                      "completion_tokens_details": {"reasoning_tokens": 50}}}},
+    ]
+    (llm / "transcript.jsonl").write_text("".join(json.dumps(r) + "\n" for r in records))
+    out = summarize(tmp_path / "flight")
+    assert (out["reasoning_tokens"], out["completion_tokens"], out["total_tokens"]) == (50, 71, 11776)
+    assert out["prompt_tokens"] + out["completion_tokens"] == out["total_tokens"]
 
 
 def test_no_sampling_envelope_and_no_template_kwargs_ride_the_request() -> None:

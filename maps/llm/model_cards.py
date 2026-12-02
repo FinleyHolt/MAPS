@@ -10,13 +10,17 @@ from typing import Any
 from maps.settings import Sampling
 
 #: alias -> {tokenizer, top_p, top_k[, presence_penalty][, efforts][, effort_numbers]}, or for a
-#: hosted OpenAI model {tokenizer, wire: "openai", efforts[, max_images]}.
+#: hosted OpenAI model {tokenizer, wire: "openai", efforts[, max_images][, reasoning_apart]}.
 #: ``efforts`` are the rungs the chat template takes and ``effort_numbers``
 #: whether it also takes a number in [0, 0.99]; a card naming no rungs takes
 #: any rung of ``_EFFORT_RUNGS`` or any such number. The tokenizer repo is the
 #: served weights' (a quantized repo ships its own). ``wire: "openai"`` marks
 #: OpenAI's own chat-completions contract (``maps.llm.openai_wire``);
 #: ``max_images`` is a per-request image limit the reasoner evicts crops to.
+#: ``reasoning_apart`` marks a provider whose ``usage.completion_tokens`` leaves
+#: out the reasoning it reports in ``completion_tokens_details.reasoning_tokens``
+#: (``total_tokens`` is prompt + completion + reasoning), where OpenAI counts
+#: reasoning inside ``completion_tokens``; the flight summary adds it back.
 CARDS: dict[str, dict[str, Any]] = {
     # Thinking Machines publishes no sampling recommendation for Inkling (no
     # generation_config.json in the BF16 or the NVFP4 repo, nothing in the
@@ -80,6 +84,23 @@ CARDS: dict[str, dict[str, Any]] = {
     # so it flies the Responses API (``api: "responses"``, ``openai_wire``).
     "gpt-5.6-sol": {"tokenizer": "openai/gpt-oss-120b", "wire": "openai", "api": "responses",
                     "efforts": ("none", "low", "medium", "high", "xhigh", "max"), "max_images": 50},
+    # Gemini 4 Neon on genai.mil's STARK gateway (https://api.genai.mil/v1),
+    # an OpenAI-compatible chat-completions proxy; the alias is the gateway's
+    # tool-capable lane (the plain `gemini-4-neon` lane drops system turns and
+    # ignores tools). Google publishes no Gemini tokenizer; Gemma 4 shares its
+    # vocabulary family, so prompt sizing is an estimate and the pinned window
+    # sits under the served one. The gateway reports reasoning outside
+    # `completion_tokens` (`reasoning_apart`), returns no reasoning span, and
+    # accepts any `reasoning_effort` string unchecked, so the rungs below are
+    # the ones Artificial Analysis scores Neon at, not a list the gateway
+    # declares; the gateway forwards the rung (low and xhigh think for
+    # different lengths on the same problem).
+    # ponytail: a replayed tool call carries {id, type, function} only, so the
+    # call's `extra_content.google.thought_signature` is dropped; the gateway
+    # accepts the turn without it. Keep `extra_content` on the replayed call if
+    # Neon's multi-turn reasoning reads worse than its single-turn.
+    "gemini-4-neon-withtools": {"tokenizer": "google/gemma-4-26B-A4B-it", "wire": "openai",
+                                "efforts": ("low", "medium", "high", "xhigh"), "reasoning_apart": True},
 }
 
 
@@ -139,6 +160,13 @@ def effort(reasoning_effort: str | None = None, sampling: Sampling = Sampling())
     stripped; empty is none."""
     raw = reasoning_effort if reasoning_effort is not None else sampling.reasoning_effort
     return raw.strip() or None
+
+
+def counts_reasoning_apart(model_id: str | None) -> bool:
+    """Whether the served model's ``usage.completion_tokens`` leaves out its
+    reasoning tokens (the card's ``reasoning_apart``). A name with no card
+    reads False."""
+    return bool(CARDS.get((model_id or "").strip().lower(), {}).get("reasoning_apart"))
 
 
 def speaks_responses(model_id: str | None) -> bool:

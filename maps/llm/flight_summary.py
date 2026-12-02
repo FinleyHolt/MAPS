@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from .http import TRANSCRIPT_JSONL
-from .model_cards import speaks_openai
+from .model_cards import counts_reasoning_apart, speaks_openai
 from .tokenizer import load_tokenizer
 
 log = logging.getLogger(__name__)
@@ -44,8 +44,9 @@ def blank() -> dict:
 
 
 def reasoning_tokens_of(response_json: dict, *, model: str | None = None, tokenizer_name: str = "") -> int:
-    """The reasoning-span token count of one response, a slice of
-    ``usage.completion_tokens``.
+    """The reasoning-span token count of one response: a slice of
+    ``usage.completion_tokens``, or beside it on a ``reasoning_apart`` card
+    (``model_cards.counts_reasoning_apart``), whose summary adds it back.
 
     For an OpenAI-wire ``model`` (no span comes back) it is the provider's
     ``usage.completion_tokens_details.reasoning_tokens``. Otherwise the span
@@ -132,12 +133,16 @@ def _scan_transcript(path: Path, out: dict, tokenizer_name: str = "") -> None:
                 out["latency_s_sum"] += float(t1) - t0
 
             body = _as_dict(rec.get("response"))
-            out["reasoning_tokens"] += reasoning_tokens_of(body, model=model, tokenizer_name=tokenizer_name)
+            reasoning = reasoning_tokens_of(body, model=model, tokenizer_name=tokenizer_name)
+            out["reasoning_tokens"] += reasoning
             usage = _as_dict(body.get("usage"))
             for key in ("prompt_tokens", "completion_tokens", "total_tokens"):
                 v = usage.get(key)
                 if isinstance(v, (int, float)):
                     out[key] += int(v)
+            if counts_reasoning_apart(model):
+                # the block's completion_tokens is everything generated, reasoning included
+                out["completion_tokens"] += reasoning
             details = _as_dict(usage.get("prompt_tokens_details"))
             for key in ("cached_tokens", "cache_write_tokens"):
                 v = details.get(key)
