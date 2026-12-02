@@ -445,12 +445,13 @@ def stream_chat_completions(
                     event = json.loads(payload)
                 except json.JSONDecodeError:
                     continue
+                # usage rides a chunk of its own (sglang) or the finish chunk (genai.mil)
+                if event.get("usage"):
+                    usage = event["usage"]
+                if event.get("model"):
+                    model = event["model"]
                 choices = event.get("choices") or []
                 if not choices:
-                    if event.get("usage"):
-                        usage = event["usage"]
-                    if event.get("model"):
-                        model = event["model"]
                     continue
                 choice = choices[0]
                 delta = choice.get("delta") or {}

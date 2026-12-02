@@ -235,6 +235,23 @@ def test_a_stream_cut_before_its_end_is_a_transport_fault(monkeypatch, tail, fin
     assert out["choices"][0]["message"]["content"] == "half"
 
 
+@pytest.mark.parametrize("usage_chunk", [
+    b'data: {"choices":[],"model":"m-0901","usage":{"prompt_tokens":9,"completion_tokens":2}}\n\n',
+    b'data: {"choices":[{"delta":{"content":"."},"finish_reason":"stop"}],"model":"m-0901",'
+    b'"usage":{"prompt_tokens":9,"completion_tokens":2}}\n\n',
+], ids=["own-chunk", "on-the-finish-chunk"])
+def test_a_stream_s_usage_is_kept_whichever_chunk_carries_it(monkeypatch, usage_chunk) -> None:
+    """sglang sends usage on a chunk of its own; genai.mil's gateway puts it on the chunk that
+    carries the finish_reason. Either way the turn is metered, or the episode reads zero tokens."""
+    sse = b'data: {"choices":[{"delta":{"content":"ok"}}]}\n\n' + usage_chunk + b"data: [DONE]\n\n"
+    real = httpx.Client
+    mock = httpx.MockTransport(lambda _r: httpx.Response(200, content=sse))
+    monkeypatch.setattr(httpx, "Client", lambda **kw: real(transport=mock, **kw))
+    out = http_mod.stream_chat_completions("http://e/v1/chat/completions", {}, {}, timeout=5.0)
+    assert out["usage"] == {"prompt_tokens": 9, "completion_tokens": 2}
+    assert out["model"] == "m-0901"
+
+
 def test_an_empty_delta_stream_is_logged_as_one_not_as_a_timeout(monkeypatch, caplog) -> None:
     """A hung generation (only empty deltas) raises ReadTimeout like a read timeout, but its log line
     names the empty stream instead of telling the operator to raise the reasoner timeout."""
