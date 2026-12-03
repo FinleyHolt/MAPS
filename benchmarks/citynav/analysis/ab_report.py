@@ -101,13 +101,30 @@ def render(st: dict) -> str:
 
 
 def _run_provenance(run_root: Path) -> dict:
-    """The first row's provenance (else {}) with the manifest's bake hash,
-    withholds, policy, config body hash and resume commits."""
-    prov = next((r["provenance"] for r in _rows.iter_json_rows(run_root / _rows.EPISODES_JSONL)
-                 if r.get("provenance")), None)
-    if not prov:
+    """The first row's provenance with the manifest's bake hash, withholds,
+    policy, config body hash and resume commits; {} for a run with no rows.
+
+    A run whose rows carry no provenance block (a WORLDS run) records the same
+    facts at the top of its manifest, where MAPS spreads them too, so those
+    are read there."""
+    rows = list(_rows.iter_json_rows(run_root / _rows.EPISODES_JSONL))
+    if not rows:
         return {}
     manifest = _rows.read_manifest(run_root)
+    prov = next((r["provenance"] for r in rows if r.get("provenance")), None)
+    if not prov:
+        endpoints = manifest.get("endpoints") or {}
+        prov = {k: manifest[k] for k in ("git_commit", "git_dirty", "config_sha256", "split",
+                                          "search_env_flags") if manifest.get(k) is not None}
+        prov |= {key: endpoints[src] for key, src in (("served_model", "model_id"),
+                                                      ("served_build", "tokenizer"))
+                 if endpoints.get(src)}
+        tiles = (manifest.get("perception") or {}).get("tiles_dir_resolved")
+        if tiles and "SEARCH_CITYNAV_TILES" not in prov.get("search_env_flags", {}):
+            prov["search_env_flags"] = {**prov.get("search_env_flags", {}),
+                                        "SEARCH_CITYNAV_TILES": tiles}
+        if not prov:
+            return {}
     prov = dict(prov, withhold=manifest.get("withhold"))
     commits = {prov.get("git_commit"), manifest.get("git_commit"),
                *(r.get("git_commit") for r in manifest.get("resumes") or [])} - {None}

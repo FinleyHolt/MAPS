@@ -57,3 +57,24 @@ def test_a_run_resumed_under_other_code_is_an_arm_mismatch(tmp_path):
     _, arm = comparability_issues(_run_provenance(a), _run_provenance(b))
     assert any("code (git_commit) differs across resumes" in m for m in arm), arm
     assert comparability_issues(_run_provenance(b), _run_provenance(b)) == ([], [])
+
+
+def test_rows_without_provenance_read_it_off_the_manifest(tmp_path):
+    """A WORLDS run's rows carry no provenance block; its manifest records the
+    split, flags, commit and served model at the top, as a MAPS manifest does,
+    and names its bake under ``perception`` rather than in the flags."""
+    import json
+
+    write_ledger(tmp_path, {"episode_id": "e1", "status": "ok"})
+    (tmp_path / "run_manifest.json").write_text(json.dumps({
+        "git_commit": None, "split": "test_unseen", "config_sha256": "c0ffee",
+        "search_env_flags": {"SEARCH_KEEP_M": "3"},
+        "endpoints": {"model_id": "inkling-small", "tokenizer": "/w2"},
+        "perception": {"bake_sha256": "b4ke", "tiles_dir_resolved": "/rel/tiles/citynav_2m_osmv3_v1"},
+    }))
+    prov = _run_provenance(tmp_path)
+    assert prov["split"] == "test_unseen"
+    assert prov["served_model"] == "inkling-small" and prov["served_build"] == "/w2"
+    assert prov["bake_sha256"] == "b4ke" and prov["config_sha256"] == "c0ffee"
+    assert prov["search_env_flags"]["SEARCH_CITYNAV_TILES"] == "/rel/tiles/citynav_2m_osmv3_v1"
+    assert "git_commit" not in prov
