@@ -188,11 +188,13 @@ class StepOrder:
             on = (f"step {n} ends when you reply in plain text with no tool "
                   "call" if step.ends_on is None else
                   f"step {n} ends when its {step.ends_on}(...) has run")
+            self._log("step_refused", step=n, call=name, why="other_step")
             # One sentence: a repeated rejection is served as its first.
             return (f"{name}() does not run in step {n} ({step.title}): it "
                     f"runs in step {m + 1} ({STEPS[m].title}), and {on}. "
                     f"This step runs {', '.join(step.calls)}.")
         if name == step.ends_on and name != "look_for" and self._flew():
+            self._log("step_refused", step=n, call=name, why="flew_once")
             return (f"step {n} flies once and it has flown; this {name}() "
                     "did not run.")
         return None
@@ -237,6 +239,7 @@ class StepOrder:
         self.turns += 1
         if self.turns >= self.step.turns:
             return self._next("turns")
+        self._log("step_repair", step=self.i + 1, why="code_text")
         return "nudge", CODE_TEXT_NUDGE
 
     def _on_block(self, watching: bool) -> tuple[str, str] | None:
@@ -261,5 +264,6 @@ class StepOrder:
             return self._next("reply")
         if not self._nudged and self.turns < self.step.turns:
             self._nudged = True
+            self._log("step_repair", step=self.i + 1, why="reply_before_act")
             return "nudge", _NEEDS[on]
         return self._next("turns")

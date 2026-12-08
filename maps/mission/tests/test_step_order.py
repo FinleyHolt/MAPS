@@ -43,15 +43,17 @@ def test_the_steps_run_in_order_and_the_last_go_to_ends_the_mission(monkeypatch)
 
 def test_a_call_from_another_step_is_refused_and_flies_nothing(monkeypatch):
     withhold_for_test(monkeypatch, "order")
+    log: list = []
     _, fr, flights, _ = drive([
         [run('look_for("car")\ngo_to(prior_7)')],
         [run("look(prior_7)")],
-    ], turn_cap=2)
+    ], turn_cap=2, transcript=log)
     first, second = tool_results(fr)[:2]
     assert "go_to() does not run in step 1" in first["error"], first
     assert "look() does not run in step 2" in second["error"], second
     assert "it runs in step 5" in second["error"] and "step 2 ends when you reply" in second["error"]
     assert "it runs in step 6" in first["error"] and "ends when its look_for" in first["error"]
+    assert [(e["step"], e["call"]) for e in log if e["kind"] == "step_refused"] == [(1, "go_to"), (2, "look")]
     assert flights == []
 
 
