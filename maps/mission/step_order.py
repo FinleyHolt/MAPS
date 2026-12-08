@@ -48,7 +48,7 @@ STEPS: tuple[Step, ...] = (
          "instruction names: the thing itself and everything it is described "
          "relative to. Only look_for runs in this step, and you have up to "
          "{turns} blocks for it.{again}"),
-    Step("search the map", _MAP, 10, None,
+    Step("search the map", _MAP, 17, None,
          "Find the landmarks and places the instruction names on the map and "
          "settle which place a pass should cover. This step runs "
          + _MAP_SAYS + "; nothing flies and nothing is looked at yet. You "
@@ -61,7 +61,7 @@ STEPS: tuple[Step, ...] = (
          "find, intersection, ends_of and more_of to name the place. It ends "
          "when the pass has flown, and you have up to {turns} blocks to fly "
          "it; with none flown, the search moves on without a pass."),
-    Step("query what the pass detected", _MAP, 7, None,
+    Step("query what the pass detected", _MAP, 16, None,
          "{passed} Filter and rank them against the "
          "instruction: find(...) with nearest=, near=, within=, color= and "
          "the side cuts, then .filter and .order. This step runs "
@@ -69,7 +69,7 @@ STEPS: tuple[Step, ...] = (
          "blocks. To end this step, reply in plain text with no tool call "
          "when you hold your best candidates, or send the first look(...) "
          "block: either opens step 5."),
-    Step("look closely", (*_MAP, "look"), 12, None,
+    Step("look closely", (*_MAP, "look"), 16, None,
          "look(...) at the top few candidates and judge which one fits every "
          "word of the instruction. This step runs look, and the map calls to "
          "slice or re-rank what you look at. You have up to {turns} blocks. To "
