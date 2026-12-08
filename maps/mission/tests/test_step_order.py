@@ -3,6 +3,8 @@ own calls; the last step's go_to is the answer."""
 
 from __future__ import annotations
 
+import json
+
 import pytest
 
 from maps import withhold
@@ -15,8 +17,17 @@ def _steps(transcript):
 
 
 def _step_turns(fr):
-    return [m["content"] for m in fr.messages
-            if m["role"] == "user" and str(m["content"]).startswith("[Step ")]
+    """Every step opening served, from a user turn or a block's result."""
+    said = []
+    for m in fr.messages:
+        text = str(m["content"])
+        if m["role"] == "tool":
+            text = json.loads(text).get("step") or ""
+        elif m["role"] != "user":
+            continue
+        if "[Step " in text:
+            said.append(text[text.index("[Step "):])
+    return said
 
 
 def test_the_steps_run_in_order_and_the_last_go_to_ends_the_mission(monkeypatch):
@@ -134,3 +145,20 @@ def test_code_sent_as_text_ends_no_step_and_an_empty_block_is_a_reply(monkeypatc
     assert _steps(log)[:4] == [(1, "start"), (2, "call"), (3, "reply"), (4, "call")]
     assert any(m["content"].startswith("[Repair] Your turn holds code written as text")
                for m in fr.messages if m["role"] == "user")
+
+
+def test_a_step_a_call_opens_adds_no_user_turn(monkeypatch):
+    withhold_for_test(monkeypatch, "order")
+    reply, fr, flights, _ = drive([
+        [run('look_for("car")')],
+        [run("explore(prior_7)")],
+        [run('look("stop_000")')],
+        [run('go_to("stop_000")')],
+    ])
+    assert reply.ended_by == "answer"
+    users = [m for m in fr.messages if m["role"] == "user"]
+    # The instruction's turn carries step 1; every later step rides a result.
+    assert sum("[Step " in str(m["content"]) for m in users) == 1
+    assert "[Step 1 of 6" in users[0]["content"] and not users[0]["content"].startswith("[Step")
+    assert [r["step"].split(":")[0] for r in tool_results(fr) if "step" in r] == [
+        "[Step 2 of 6", "[Step 3 of 6", "[Step 5 of 6"]

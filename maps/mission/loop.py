@@ -266,10 +266,11 @@ class _Mission(_ProgramVerbs, _FlyVerbs, _PictureVerbs, _WatchVerbs,
         self._new_turn()
         if self.reasoner.compaction_infeasible:
             return self._mission_end("compaction_infeasible")
-        self.reasoner.append_user(user_message)
         if withheld("order"):
+            # Step 1 opens in the instruction's own turn.
             self.steps = StepOrder(lambda: self.flights, self._log)
-            self.reasoner.append_user(self.steps.start())
+            user_message = f"{user_message}\n\n{self.steps.start()}"
+        self.reasoner.append_user(user_message)
         # Channel misses, consecutive zero-flight replies
         # (NO_FLIGHT_ABSTAIN_STREAK), transient serve errors.
         no_call_streak = no_flight_streak = transient_failures = truncated_streak = 0
@@ -405,6 +406,7 @@ class _Mission(_ProgramVerbs, _FlyVerbs, _PictureVerbs, _WatchVerbs,
             no_flight_streak = 0
 
             # Dispatch each call in order, answering every call id.
+            verdict = None
             for tc in r["tool_calls"]:
                 name = (tc.get("function") or {}).get("name") or ""
                 cid = tc.get("id") or ""
@@ -417,6 +419,14 @@ class _Mission(_ProgramVerbs, _FlyVerbs, _PictureVerbs, _WatchVerbs,
                             self._watching_trailer()
                             or "nothing -- no class is segmented on any flight "
                                'until one is looked for; call look_for("<class>").'))
+                    if self.steps is not None and tc is r["tool_calls"][-1]:
+                        verdict = self.steps.on_block(
+                            watching=bool(self.mission_sam),
+                            empty=all(no_statement(c) for c in r["tool_calls"]))
+                        if verdict and verdict[0] == "say":
+                            # A step a block opens is announced in that
+                            # block's result, never in a user turn.
+                            out["step"], verdict = verdict[1], None
                     self.reasoner.append_tool_result(cid, "run", out)
                     self._log(
                         "run",
@@ -441,10 +451,7 @@ class _Mission(_ProgramVerbs, _FlyVerbs, _PictureVerbs, _WatchVerbs,
             for vtext, vjpegs in self.pending_vision:
                 self.reasoner.append_vision_user(vtext, vjpegs)
             self.pending_vision.clear()
-            if self.steps is not None and (ended := self._step_turn(
-                    self.steps.on_block(
-                        watching=bool(self.mission_sam),
-                        empty=all(no_statement(tc) for tc in r["tool_calls"])))):
+            if (ended := self._step_turn(verdict)):
                 return self._mission_end(ended, turns=turn_idx + 1)
 
     def _step_turn(self, verdict: "tuple[str, str] | None") -> str | None:
