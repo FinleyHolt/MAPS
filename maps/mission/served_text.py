@@ -363,6 +363,13 @@ _DOC_EDITS: dict[str, list[tuple[str, ...]]] = {
     "end_commit": [
         ("sub", " Your answer is wherever you flew LAST.", ""),
     ],
+    "order": [
+        ("sub", "\nEach line runs the moment it is reached -- the find after the"
+                " explore reads the rows that pass just detected.\n",
+         "\nThat block shows the calls together. This mission runs in steps,"
+         " each running its own calls, so those lines arrive over several"
+         " blocks: each in the step that runs it.\n"),
+    ],
     "loop": [
         ("cut", " go_to and explore cannot go inside a loop", "\n"),
     ],
@@ -492,6 +499,27 @@ _TURN_EDITS: dict[str, list[tuple[str, ...]]] = {
         ("sub", "show_map(around=), stand(at=)", "stand(at=)"),
         ("sub", "find(..., nearest=[x, y]), show_map(around=[x, y]) --",
          "find(..., nearest=[x, y]) --"),
+    ],
+    "order": [
+        ("sub", "Your mission ends when you reply in plain text with no tool"
+                " call. The LAST flight's target IS your answer, a scouting"
+                " point included; naming the object in your reply commits"
+                " nothing, only flying to it does. A reply before any flight"
+                " answers nothing. When you know which object the instruction"
+                " means -- and a cue word no column carries is known only from"
+                " a look, never from rank -- go_to() its row, then reply.",
+         "This mission runs as SIX STEPS IN A FIXED ORDER that is not yours"
+         " to change: 1 look_for the classes, 2 search the map, 3 explore one"
+         " pass, 4 query what it detected, 5 look closely at the best"
+         " candidates, 6 answer with go_to or return to step 2 for another"
+         " pass. A [Step] message opens each step and names the calls it"
+         " runs; a call from another step is refused there. A plain-text"
+         " reply with no tool call ends the STEP you are in, never the"
+         " mission. The mission ends when step 6's go_to flies, and that"
+         " flight's target IS your answer; naming the object in a reply"
+         " commits nothing. When you know which object the instruction means"
+         " -- and a cue word no column carries is known only from a look,"
+         " never from rank -- that row is the one step 6 flies to."),
     ],
     "end_commit": [
         ("sub", "Your mission ends when you reply in plain text with no tool"

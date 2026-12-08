@@ -241,7 +241,7 @@ class _FlyVerbs:
         self._covered_fids = covered
         mv: dict = {
             "explored": subject, "stops": len(ok),
-            **({} if withheld("end_commit") else {"answer_if_you_reply_now": (
+            **({} if withheld("end_commit") or withheld("order") else {"answer_if_you_reply_now": (
                 f"the last stop of the pass over {subject}; go_to() the row "
                 f"you mean before you reply")}),
             "new_detections": sum(int(r.get("new_detections") or 0)

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import ast
 import difflib
+import functools
 import re
 import time
 
@@ -118,7 +119,8 @@ class MissionPython(_LibraryCalls):
         # The mission calls are builtins, as len is: a name the model binds
         # over one shadows it until ``del`` gives the call back.
         for name in served_calls():
-            self.ns["__builtins__"][name] = _said(getattr(self, f"_call_{name}"), name)
+            self.ns["__builtins__"][name] = self._gated(
+                _said(getattr(self, f"_call_{name}"), name), name)
         # Model spelling for every ref it was shown rows under, so the
         # served envelope is keyed by the model's own name.
         self._shown: dict = {}
@@ -145,6 +147,16 @@ class MissionPython(_LibraryCalls):
         self._deadline = 0.0
         self._block_shown: set = set()
         self._unrendered: dict = {}     # deduped this block -> surface version
+
+    def _gated(self, fn, name: str):
+        """The mission call ``fn``, refused while the mission does not run it."""
+        @functools.wraps(fn)
+        def call(*args, **kwargs):
+            why = self.env.refuses(name)
+            if why:
+                raise CodeError(why)
+            return fn(*args, **kwargs)
+        return call
 
     def _print(self, *parts, sep=" ", end="\n", flush=False):
         # print()'s own signature; the block's output is one text, cut into

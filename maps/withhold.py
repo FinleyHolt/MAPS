@@ -42,6 +42,10 @@ WITHHOLDS: dict[str, str] = {
                " intersection, ends_of, stand, more_of, distance, the rows'"
                " .filter/.order/.distance and the match tiers -- and every"
                " sentence and remedy naming one; go_to is the one move",
+    "order": "the model's choice of what comes next: the mission runs as"
+             " mission/step_order.py's six steps, each running its own calls,"
+             " a plain reply ends a step and the last step's go_to ends the"
+             " mission",
     "map": "show_map, the world-state schematic, and every sentence naming"
            " it",
 }
@@ -62,6 +66,10 @@ def check(names: Iterable[str]) -> frozenset[str]:
     unknown = sorted(names - WITHHOLDS.keys())
     if unknown:
         raise ValueError(f"{ENV} names unknown withholds {unknown}; known: {sorted(WITHHOLDS)}")
+    if "order" in names and len(names) > 1:
+        # Its steps name every call, so a second withhold would leave a step
+        # asking for a call that is not bound.
+        raise ValueError(f"{ENV}: order stands alone, and {sorted(names - {'order'})} is named beside it")
     return names
 
 

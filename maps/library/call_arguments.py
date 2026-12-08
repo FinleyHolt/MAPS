@@ -85,6 +85,8 @@ class MissionEnv:
     row_of_fid: Callable
     tied_of_ref: Callable
     version: Callable
+    #: ``refuses(call name)``: why the mission does not run that call now, or None.
+    refuses: Callable = lambda name: None
 
 
 class _CallArguments:

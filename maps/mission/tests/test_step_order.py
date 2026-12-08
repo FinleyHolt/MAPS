@@ -1,0 +1,99 @@
+"""The ``order`` withhold: six steps in the harness's order, each running its
+own calls; the last step's go_to is the answer."""
+
+from __future__ import annotations
+
+import pytest
+
+from maps import withhold
+from maps.mission.step_order import RETURNS, STEPS
+from maps.mission.tests.fakes import drive, run, tool_results, withhold_for_test
+
+
+def _steps(transcript):
+    return [(e["step"], e["opened_by"]) for e in transcript if e["kind"] == "step"]
+
+
+def _step_turns(fr):
+    return [m["content"] for m in fr.messages
+            if m["role"] == "user" and str(m["content"]).startswith("[Step ")]
+
+
+def test_the_steps_run_in_order_and_the_last_go_to_ends_the_mission(monkeypatch):
+    withhold_for_test(monkeypatch, "order")
+    log: list = []
+    reply, fr, flights, declared = drive([
+        [run('look_for("car")')],
+        [run('d = find("depot")')], "ready",
+        [run("explore(d)")],
+        [run('c = find("car")')], "ranked",
+        "judged",
+        [run("go_to(\"stop_000\")")],
+        [run("go_to(prior_2)")],         # never reached: the mission has ended
+    ], transcript=log)
+    assert reply.ended_by == "answer"
+    assert _steps(log) == [(1, "start"), (2, "call"), (3, "reply"), (4, "call"),
+                           (5, "reply"), (6, "reply")]
+    assert declared and len(flights) == 2
+    said = _step_turns(fr)
+    assert [s.split(":")[0] for s in said] == [f"[Step {n} of 6" for n in range(1, 7)]
+    assert f"{RETURNS} of {RETURNS} returns left" in said[-1]
+    assert all("error" not in r for r in tool_results(fr))
+
+
+def test_a_call_from_another_step_is_refused_and_flies_nothing(monkeypatch):
+    withhold_for_test(monkeypatch, "order")
+    _, fr, flights, _ = drive([
+        [run('look_for("car")\ngo_to(prior_7)')],
+        [run("explore(prior_7)")],
+    ], turn_cap=2)
+    first, second = tool_results(fr)[:2]
+    assert "go_to() does not run in step 1" in first["error"], first
+    assert "explore() does not run in step 2" in second["error"], second
+    assert flights == []
+
+
+def test_a_reply_at_the_last_step_returns_for_another_pass_at_most_twice(monkeypatch):
+    withhold_for_test(monkeypatch, "order")
+    def one_round(place):
+        return ["ready", [run(f"explore({place})")], "ranked", "judged", "none fits"]
+    log: list = []
+    reply, fr, flights, _ = drive(
+        [[run('look_for("car")')]] + one_round("prior_7")
+        + one_round('"stop_000"') * RETURNS + ["still none"], transcript=log)
+    assert reply.ended_by == "no_answer"
+    opened = _steps(log)
+    assert [s for s, why in opened if why == "return"] == [2] * RETURNS
+    assert len(flights) == RETURNS + 1
+    assert "No returns are left" in _step_turns(fr)[-1]
+    assert fr.messages[-2]["content"].startswith("[Repair] No returns are left")
+
+
+def test_a_step_whose_turns_are_spent_gives_way_to_the_next(monkeypatch):
+    withhold_for_test(monkeypatch, "order")
+    log: list = []
+    drive([[run('look_for("car")')]] + [[run('find("depot")')]] * STEPS[1].turns
+          + [[run("explore(prior_7)")]], transcript=log, turn_cap=STEPS[1].turns + 2)
+    assert _steps(log)[:4] == [(1, "start"), (2, "call"), (3, "turns"), (4, "call")]
+
+
+def test_a_step_waiting_on_its_act_nudges_a_reply_once_then_moves_on(monkeypatch):
+    withhold_for_test(monkeypatch, "order")
+    log: list = []
+    _, fr, _, declared = drive(["no classes", "none"], transcript=log, turn_cap=2)
+    assert _steps(log)[:2] == [(1, "start"), (2, "turns")] and not declared
+    assert any(str(m["content"]).startswith("[Repair] This step ends when look_for")
+               for m in fr.messages)
+
+
+def test_with_nothing_withheld_no_step_is_opened():
+    log: list = []
+    reply, fr, flights, _ = drive(
+        [[run('look_for("car")\ngo_to(prior_7)')], "done"], transcript=log)
+    assert reply.ended_by == "reply" and len(flights) == 1
+    assert not _steps(log) and not _step_turns(fr)
+
+
+def test_order_is_withheld_alone():
+    with pytest.raises(ValueError, match="order stands alone"):
+        withhold.check(["order", "look"])

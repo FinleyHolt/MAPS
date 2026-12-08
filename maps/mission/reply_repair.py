@@ -77,5 +77,7 @@ def _not_a_reply(content: str) -> tuple[str, str, str] | None:
     if _code_reply(content):
         # The end_commit withhold says nothing of how the mission ends.
         return "code_shaped_reply", "CODE-SHAPED reply turn", (
-            _CODE_REPLY + "." if withheld("end_commit") else CODE_REPLY_NUDGE)
+            _CODE_REPLY + "." if withheld("end_commit") else
+            _CODE_REPLY + "; a plain reply in your own words ends the step."
+            if withheld("order") else CODE_REPLY_NUDGE)
     return None

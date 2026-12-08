@@ -37,6 +37,7 @@ from maps.mission.reply_repair import (
 from maps.mission.serve_refusals import _REFUSAL_ENDINGS, _RETRIABLE_LLM_ERRORS
 from maps.mission.served_text import served_tools
 from maps.mission.spec import MissionReply, MissionSpec
+from maps.mission.step_order import StepOrder
 from maps.mission.surface_state import _SurfaceState, _surface_from_ctx
 from maps.mission.watch_verbs import _WatchVerbs
 from maps.settings import Settings
@@ -142,6 +143,8 @@ class _Mission(_ProgramVerbs, _FlyVerbs, _PictureVerbs, _WatchVerbs,
         self.preflight = preflight
         self.mission_spec = mission_spec
         self.retask = retask
+        #: The fixed order of steps, under the ``order`` withhold.
+        self.steps: StepOrder | None = None
 
         # Each fid's latest result-enriched row, for the rejection census.
         self.row_latest: dict[str, dict] = {}
@@ -211,7 +214,8 @@ class _Mission(_ProgramVerbs, _FlyVerbs, _PictureVerbs, _WatchVerbs,
             say_err=self._plan_err, row_of_fid=self._ns_rows.get,
             ground=self._ground_names, analyze=self._analyze, stand=self._stand,
             move=self._move_to, cover=self._cover, crops=self._crops, map=self._map,
-            watch=self._watch, boost=self._boost, finish=self._finish))
+            watch=self._watch, boost=self._boost, finish=self._finish,
+            refuses=lambda name: self.steps.refusal(name) if self.steps else None))
 
     def _new_turn(self) -> None:
         """An operator turn's own state: its flight budget (the backstop's
@@ -263,6 +267,9 @@ class _Mission(_ProgramVerbs, _FlyVerbs, _PictureVerbs, _WatchVerbs,
         if self.reasoner.compaction_infeasible:
             return self._mission_end("compaction_infeasible")
         self.reasoner.append_user(user_message)
+        if withheld("order"):
+            self.steps = StepOrder(lambda: self.flights, self._log)
+            self.reasoner.append_user(self.steps.start())
         # Channel misses, consecutive zero-flight replies
         # (NO_FLIGHT_ABSTAIN_STREAK), transient serve errors.
         no_call_streak = no_flight_streak = transient_failures = truncated_streak = 0
@@ -363,6 +370,11 @@ class _Mission(_ProgramVerbs, _FlyVerbs, _PictureVerbs, _WatchVerbs,
                         continue
                     log.info("%s %s %d repeated; mission ends", self.rid_tag, what,
                              turn_idx)
+                if self.steps is not None:
+                    # Under the fixed order a reply ends a step, never the mission.
+                    if (ended := self._step_turn(self.steps.on_reply())):
+                        return self._mission_end(ended, turns=turn_idx + 1)
+                    continue
                 # A clean prose reply before any flight answers nothing: hand
                 # the turn back, up to NO_FLIGHT_ABSTAIN_STREAK.
                 if no_call_streak == 0 and self.flights == 0:
@@ -423,3 +435,16 @@ class _Mission(_ProgramVerbs, _FlyVerbs, _PictureVerbs, _WatchVerbs,
             for vtext, vjpegs in self.pending_vision:
                 self.reasoner.append_vision_user(vtext, vjpegs)
             self.pending_vision.clear()
+            if self.steps is not None and (ended := self._step_turn(
+                    self.steps.on_block(watching=bool(self.mission_sam)))):
+                return self._mission_end(ended, turns=turn_idx + 1)
+
+    def _step_turn(self, verdict: "tuple[str, str] | None") -> str | None:
+        """Act on the step order's verdict for a turn: say the next step's
+        opening, nudge, or hand back the mission's ending."""
+        kind, text = verdict or ("stay", "")
+        if kind == "say":
+            self.reasoner.append_user(text)
+        elif kind == "nudge":
+            self.reasoner.append_repair(text)
+        return text if kind == "end" else None

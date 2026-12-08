@@ -1,0 +1,3 @@
+# CityNav with the order part withheld (maps/withhold.py).
+base: ../citynav.yaml
+withhold: [order]

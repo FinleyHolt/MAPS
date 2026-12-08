@@ -37,7 +37,9 @@ class MissionReply:
     """How the conversation ended: ``ended_by`` is "reply" (the one
     model-owned ending) | "turn_cap" | "transient_failures" |
     "request_refused" | "oversize_rejection" | "content_filter" |
-    "compaction_infeasible"."""
+    "compaction_infeasible"; under the ``order`` withhold the model-owned
+    ending is "answer" (the last step's ``go_to`` flew) and "no_answer" is
+    the steps spent without one."""
 
     ended_by: str
     turns_used: int = 0

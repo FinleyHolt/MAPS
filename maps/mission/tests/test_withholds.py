@@ -569,7 +569,8 @@ _COMBO_SPELLED = {"library": _LIBRARY_SPELLED, "map": re.compile(r"show_map|\bma
 
 @pytest.mark.parametrize("names", [",".join(c) for r in (1, 2)
                                    for c in itertools.combinations(W.WITHHOLDS, r)
-                                   if set(c) & {"end_commit", "loop", "doc", "library", "map"}]
+                                   if set(c) & {"end_commit", "loop", "doc", "library", "map"}
+                                   and not (r == 2 and "order" in c)]
                          + ["look_for,look,images,map", "doc,system_turn"])
 def test_no_withheld_name_survives_a_combination(monkeypatch, names):
     """Each new withhold, alone or beside any other, and the research seeing
