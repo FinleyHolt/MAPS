@@ -348,7 +348,8 @@ class _Mission(_ProgramVerbs, _FlyVerbs, _PictureVerbs, _WatchVerbs,
                     continue
                 if self.steps is not None and code_text(content):
                     # Code written as text ran nothing and ends no step.
-                    self._log("code_shaped_reply", turn_idx=turn_idx, streak=1)
+                    self._log("code_shaped_reply", turn_idx=turn_idx, streak=1,
+                              said=str(content)[:4000])
                     if (ended := self._step_turn(self.steps.on_code_text())):
                         return self._mission_end(ended, turns=turn_idx + 1)
                     continue
