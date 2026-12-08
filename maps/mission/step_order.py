@@ -20,7 +20,7 @@ GATED = frozenset((*_MAP, "look_for", "explore", "look", "go_to"))
 
 #: Returns from the last step to ``RETURN_TO`` for another pass.
 RETURNS = 2
-RETURN_TO = 1
+RETURN_TO = 0
 
 
 @dataclass(frozen=True)
@@ -41,8 +41,7 @@ STEPS: tuple[Step, ...] = (
     Step("set up the detector", ("look_for",), 2, "look_for",
          "Send one block calling look_for(...) with every class the "
          "instruction names: the thing itself and everything it is described "
-         "relative to. Only look_for runs in this step, and the classes "
-         "stand for the whole mission."),
+         "relative to. Only look_for runs in this step.{again}"),
     Step("search the map", _MAP, 10, None,
          "Find the landmarks and places the instruction names on the map and "
          "settle which place a pass should cover. This step runs "
@@ -74,6 +73,9 @@ STEPS: tuple[Step, ...] = (
 _RETURN_SAYS = ("If none fits, reply in plain text with no tool call instead "
                 "and the search returns to step {to} for another pass "
                 "({left} of {of} returns left).")
+_AGAIN_SAYS = (" The search has returned here: the classes named so far still "
+               "stand. look_for(...) again to name others, or reply in plain "
+               "text with no tool call to keep them.")
 _NO_RETURN_SAYS = ("No returns are left, so answer now: go_to the row that "
                    "fits best.")
 
@@ -141,7 +143,8 @@ class StepOrder:
         else_ = (_RETURN_SAYS.format(to=RETURN_TO + 1, left=left, of=RETURNS)
                  if left else _NO_RETURN_SAYS)
         return "say", (f"[Step {i + 1} of {len(STEPS)}: {self.step.title}] "
-                       + self.step.says.format(turns=self.step.turns, else_=else_))
+                       + self.step.says.format(turns=self.step.turns, else_=else_,
+                                              again=_AGAIN_SAYS if why == "return" or self.returns else ""))
 
     def _next(self, why: str) -> tuple[str, str]:
         if not self._last:
@@ -162,11 +165,12 @@ class StepOrder:
         return self._next("turns") if self.turns >= self.step.turns else None
 
     def on_reply(self) -> tuple[str, str]:
-        """A plain reply arrived: it ends an open step and asks the last
-        one for a return; a step waiting on its act is nudged once."""
+        """A plain reply arrived: it ends an open step, keeps the classes at a
+        returned step 1 and asks the last one for a return; a step waiting on its act is nudged once."""
         self.turns += 1
         on = self.step.ends_on
-        if on is None or (self._last and self.returns < RETURNS):
+        if (on is None or (self._last and self.returns < RETURNS)
+                or (on == "look_for" and self.returns)):
             return self._next("reply")
         if not self._nudged and self.turns < self.step.turns:
             self._nudged = True

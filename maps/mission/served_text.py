@@ -511,7 +511,7 @@ _TURN_EDITS: dict[str, list[tuple[str, ...]]] = {
          "This mission runs as SIX STEPS IN A FIXED ORDER that is not yours"
          " to change: 1 look_for the classes, 2 search the map, 3 explore one"
          " pass, 4 query what it detected, 5 look closely at the best"
-         " candidates, 6 answer with go_to or return to step 2 for another"
+         " candidates, 6 answer with go_to or return to step 1 for another"
          " pass. A [Step] message opens each step and names the calls it"
          " runs; a call from another step is refused there. A plain-text"
          " reply with no tool call ends the STEP you are in, never the"

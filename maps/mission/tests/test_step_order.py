@@ -60,10 +60,13 @@ def test_a_reply_at_the_last_step_returns_for_another_pass_at_most_twice(monkeyp
     log: list = []
     reply, fr, flights, _ = drive(
         [[run('look_for("car")')]] + one_round("prior_7")
-        + one_round('"stop_000"') * RETURNS + ["still none"], transcript=log)
+        + ["keep them"] + one_round('"stop_000"')
+        + [[run('look_for("truck")')]] + one_round('"stop_000"') + ["still none"],
+        transcript=log)
     assert reply.ended_by == "no_answer"
     opened = _steps(log)
-    assert [s for s, why in opened if why == "return"] == [2] * RETURNS
+    assert [s for s, why in opened if why == "return"] == [1] * RETURNS
+    assert sum("The search has returned here" in t for t in _step_turns(fr)) == RETURNS
     assert len(flights) == RETURNS + 1
     assert "No returns are left" in _step_turns(fr)[-1]
     assert fr.messages[-2]["content"].startswith("[Repair] No returns are left")
