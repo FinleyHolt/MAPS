@@ -45,11 +45,13 @@ def test_a_call_from_another_step_is_refused_and_flies_nothing(monkeypatch):
     withhold_for_test(monkeypatch, "order")
     _, fr, flights, _ = drive([
         [run('look_for("car")\ngo_to(prior_7)')],
-        [run("explore(prior_7)")],
+        [run("look(prior_7)")],
     ], turn_cap=2)
     first, second = tool_results(fr)[:2]
     assert "go_to() does not run in step 1" in first["error"], first
-    assert "explore() does not run in step 2" in second["error"], second
+    assert "look() does not run in step 2" in second["error"], second
+    assert "it runs in step 5" in second["error"] and "step 2 ends when you reply" in second["error"]
+    assert "it runs in step 6" in first["error"] and "ends when its look_for" in first["error"]
     assert flights == []
 
 
@@ -100,3 +102,33 @@ def test_with_nothing_withheld_no_step_is_opened():
 def test_order_is_withheld_alone():
     with pytest.raises(ValueError, match="order stands alone"):
         withhold.check(["order", "look"])
+
+
+def test_the_next_steps_own_call_ends_a_reply_ended_step(monkeypatch):
+    withhold_for_test(monkeypatch, "order")
+    log: list = []
+    reply, fr, flights, _ = drive([
+        [run('look_for("car")')],
+        [run("explore(prior_7)")],          # step 2 -> 3, flies, -> 4
+        [run('look("stop_000")')],           # step 4 -> 5
+        [run('go_to("stop_000")')],          # step 5 -> 6, the answer
+    ], transcript=log)
+    assert reply.ended_by == "answer"
+    assert _steps(log) == [(1, "start"), (2, "call"), (3, "next_call"), (4, "call"),
+                           (5, "next_call"), (6, "next_call")]
+    said = _step_turns(fr)
+    assert said[2].startswith("[Step 3 of 6") and "\n\n[Step 4 of 6" in said[2]
+
+
+def test_code_sent_as_text_ends_no_step_and_an_empty_block_is_a_reply(monkeypatch):
+    withhold_for_test(monkeypatch, "order")
+    log: list = []
+    reply, fr, flights, _ = drive([
+        [run('look_for("car")')],
+        "```python\nr = find(\"depot\")\nprint(r.order(nearest=r))\n```",   # text: step 2 stays
+        [run("# no call: ending step 2")],                                    # empty block: the reply
+        [run("explore(prior_7)")],
+    ], transcript=log, turn_cap=5)
+    assert _steps(log)[:4] == [(1, "start"), (2, "call"), (3, "reply"), (4, "call")]
+    assert any(m["content"].startswith("[Repair] Your turn holds code written as text")
+               for m in fr.messages if m["role"] == "user")

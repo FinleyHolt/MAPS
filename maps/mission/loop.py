@@ -37,7 +37,7 @@ from maps.mission.reply_repair import (
 from maps.mission.serve_refusals import _REFUSAL_ENDINGS, _RETRIABLE_LLM_ERRORS
 from maps.mission.served_text import served_tools
 from maps.mission.spec import MissionReply, MissionSpec
-from maps.mission.step_order import StepOrder
+from maps.mission.step_order import StepOrder, code_text, no_statement
 from maps.mission.surface_state import _SurfaceState, _surface_from_ctx
 from maps.mission.watch_verbs import _WatchVerbs
 from maps.settings import Settings
@@ -345,6 +345,12 @@ class _Mission(_ProgramVerbs, _FlyVerbs, _PictureVerbs, _WatchVerbs,
                     self._log("malformed_envelope", turn_idx=turn_idx)
                     self.reasoner.append_repair(MALFORMED_ENVELOPE_NUDGE)
                     continue
+                if self.steps is not None and code_text(content):
+                    # Code written as text ran nothing and ends no step.
+                    self._log("code_shaped_reply", turn_idx=turn_idx, streak=1)
+                    if (ended := self._step_turn(self.steps.on_code_text())):
+                        return self._mission_end(ended, turns=turn_idx + 1)
+                    continue
                 miss = _not_a_reply(content)
                 cut = (miss is not None and miss[0] == "empty_turn"
                        and r.get("finish_reason") == "length")
@@ -436,7 +442,9 @@ class _Mission(_ProgramVerbs, _FlyVerbs, _PictureVerbs, _WatchVerbs,
                 self.reasoner.append_vision_user(vtext, vjpegs)
             self.pending_vision.clear()
             if self.steps is not None and (ended := self._step_turn(
-                    self.steps.on_block(watching=bool(self.mission_sam)))):
+                    self.steps.on_block(
+                        watching=bool(self.mission_sam),
+                        empty=all(no_statement(tc) for tc in r["tool_calls"])))):
                 return self._mission_end(ended, turns=turn_idx + 1)
 
     def _step_turn(self, verdict: "tuple[str, str] | None") -> str | None:
