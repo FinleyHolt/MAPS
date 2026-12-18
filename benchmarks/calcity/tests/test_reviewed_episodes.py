@@ -1,8 +1,9 @@
 """The reviewed allowlist is derived from the shipped corpus and ground truth.
 
 A corpus row is reviewed when its target position matches a position
-``ground_truth.json`` lists within 0.2 m. On the shipped
-pair that is the 1,100-episode set the Cal City arms are scored on, pinned
+``ground_truth.json`` lists within 0.2 m and ``withdrawn_episodes.json`` does
+not name it. On the shipped
+files that is the 1,064-episode set the Cal City arms are scored on, pinned
 here by count and by the sha256 of the sorted ids.
 """
 
@@ -18,8 +19,8 @@ from benchmarks.calcity.paths import calcity_bench
 # The corpus as this process's environment places it.
 _SPLIT = calcity_bench(os.environ).split_path("calcity")
 
-REVIEWED_N = 1100
-REVIEWED_SHA256 = "d23422a381db7708956fae175ce5765f30793edd6a2bb8ecbd6149182707b291"
+REVIEWED_N = 1064
+REVIEWED_SHA256 = "752943cb3eed13d772b8d7bafaebcae1f4eee1aed76ea31e71e5b9fb00f4d5d3"
 
 
 def test_the_derivation_on_the_shipped_corpus_is_the_reviewed_set():
@@ -30,11 +31,25 @@ def test_the_derivation_on_the_shipped_corpus_is_the_reviewed_set():
 
 def test_the_rows_no_mask_can_score_leave_the_reviewed_set():
     """The two rows that name no single object and the one with neither a mask nor a linked
-    object leave the set; the seven whose masks were corrected in review stay in it."""
+    object leave the set, and so do the rows review withdrew; four whose masks were
+    corrected in review stay in it."""
     ids = set(reviewed_episode_ids(_SPLIT))
     assert ids.isdisjoint({"calcity::610#609", "calcity::633#632", "calcity::99#98"})
-    assert ids >= {"calcity::37#36", "calcity::49#48", "calcity::135#134", "calcity::621#620",
-                   "calcity::622#621", "calcity::770#769", "calcity::2546#2545"}
+    assert ids.isdisjoint({"calcity::37#36", "calcity::621#620", "calcity::770#769"})
+    assert ids >= {"calcity::49#48", "calcity::135#134", "calcity::622#621", "calcity::2546#2545"}
+
+
+def test_a_withdrawn_row_leaves_the_set_and_the_row_sharing_its_target_stays():
+    """Every withdrawn id matches a listed position another reviewed row keeps, and no reviewed
+    row links an object: each one's shape is the mask drawn in the row."""
+    import json
+
+    withdrawn = json.loads(reviewed.WITHDRAWN.read_text())
+    ids = set(reviewed_episode_ids(_SPLIT))
+    assert len(withdrawn) == 7 and ids.isdisjoint(withdrawn)
+    assert ids >= {"calcity::620#619", "calcity::3551#3550", "calcity::3310#3309"}
+    rows = json.loads(_SPLIT.read_text())
+    assert not any(rows[int(i.rpartition("#")[2])]["object_ids"] for i in ids)
 
 
 def test_a_row_matches_only_within_the_tolerance(tmp_path, monkeypatch):
@@ -51,6 +66,10 @@ def test_a_row_matches_only_within_the_tolerance(tmp_path, monkeypatch):
     gt.write_text(json.dumps(["calcity::10.0:20.0"]))
     monkeypatch.setattr(reviewed, "GROUND_TRUTH", gt)
     assert reviewed_episode_ids(corpus) == ["calcity::0#0"]
+    withdrawn = tmp_path / "w.json"
+    withdrawn.write_text(json.dumps(["calcity::0#0"]))
+    monkeypatch.setattr(reviewed, "WITHDRAWN", withdrawn)
+    assert reviewed_episode_ids(corpus) == []
 
 
 def test_a_commit_inside_a_self_crossing_reviewed_mask_scores():
@@ -80,5 +99,5 @@ def test_every_reviewed_row_names_its_intel_quality_or_none():
     rows = json.loads(_SPLIT.read_text())
     by_id = {e.episode_id: e for e in (parse_episode(r, row_index=i) for i, r in enumerate(rows))}
     assert Counter(by_id[e].intel_quality for e in reviewed_episode_ids(_SPLIT)) == {
-        "G": 593, "M": 89, "P": 7, None: 411}
+        "G": 562, "M": 87, "P": 7, None: 408}
     assert {r.get("intel_quality") for r in rows} == {"G", "M", "P", None}

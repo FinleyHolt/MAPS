@@ -3,7 +3,9 @@
 
 ``ground_truth.json`` lists the position of each reviewed target,
 ``<map>::<x>:<y>``. A corpus row is reviewed when its ``target_positions[0]``
-lies within ``TOL_M`` of a listed position on its own map. The list feeds
+lies within ``TOL_M`` of a listed position on its own map, unless
+``withdrawn_episodes.json`` names its episode id: a row review withdrew whose
+target another reviewed row describes. The list feeds
 ``bench_fullset --episode-allowlist``, which applies it before the seeded
 shuffle::
 
@@ -26,6 +28,7 @@ from benchmarks.citynav.adapter import parse_episode
 GROUND_TRUTH = PACKAGE_ROOT / "data_prep" / "authoring" / "ground_truth.json"
 # The positions are rounded to 0.1 m, so a match sits within ~0.07 m.
 TOL_M = 0.2
+WITHDRAWN = GROUND_TRUTH.with_name("withdrawn_episodes.json")
 
 
 def reviewed_episode_ids(split_file: Path) -> list[str]:
@@ -37,6 +40,7 @@ def reviewed_episode_ids(split_file: Path) -> list[str]:
         x, _, y = xy.partition(":")
         keys.setdefault(map_name, []).append((float(x), float(y)))
     shapes = {m: np.asarray(pts) for m, pts in keys.items()}
+    withdrawn = set(json.loads(WITHDRAWN.read_text()))
     out = []
     for i, row in enumerate(rows):
         episode = parse_episode(row, row_index=i)
@@ -44,7 +48,7 @@ def reviewed_episode_ids(split_file: Path) -> list[str]:
         if pts is None:
             continue
         target = np.asarray(row["target_positions"][0][:2], dtype=float)
-        if np.min(np.hypot(*(pts - target).T)) <= TOL_M:
+        if np.min(np.hypot(*(pts - target).T)) <= TOL_M and episode.episode_id not in withdrawn:
             out.append(episode.episode_id)
     return out
 

@@ -19,7 +19,7 @@ start the two services ([`endpoints.md`](endpoints.md)).
 | Experiment | Split and episodes | Arms | Config and flags | Reader |
 |---|---|---|---|---|
 | E2 | CityNav `test_unseen`, all 5,311 | Qwen 3.8 Flash Next at `low`, `medium`, `xhigh`; Inkling Small at 0.99; Gemma 4 26B-A4B; Gemma 4 E2B; Gemma 4 E4B | `configs/citynav.yaml`, `--split test_unseen` | `arm_table`, `run_report` |
-| E3 | Cal City, the 1,100 reviewed episodes | Inkling Small at 0.0, 0.1 ... 0.9 and 0.99 (11 rungs); Gemma 4 26B-A4B | `configs/calcity.yaml`, `--episode-allowlist` from `benchmarks.calcity.data_prep.reviewed` | `arm_table` |
+| E3 | Cal City, the 1,064 reviewed episodes | Inkling Small at 0.0, 0.1 ... 0.9 and 0.99 (11 rungs); Gemma 4 26B-A4B | `configs/calcity.yaml`, `--episode-allowlist` from `benchmarks.calcity.data_prep.reviewed` | `arm_table` |
 | E4 | CityNav `test_unseen`, 1,000 per arm (`--limit 1000`, seed 1234) | Per model: its ablation arms (below), each paired with the model's E2 root on the shared episodes | `configs/withhold/<arm>.yaml` | `arm_table`, `ab_report` |
 | E6 | The closed-loop flight: 87 runs on a C-12 over California City | The models and efforts flown | The flown sorties' own records | `benchmarks.flight.measures` |
 

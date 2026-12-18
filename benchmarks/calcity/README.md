@@ -16,6 +16,7 @@ ship in this repository.
 |---|---|---|
 | Corpus, 4,573 episodes | `data/calcity.json` | Ships. |
 | Positions of the reviewed targets | `data_prep/authoring/ground_truth.json` | Ships. |
+| Episodes review withdrew from a target that stays | `data_prep/authoring/withdrawn_episodes.json` | Ships. |
 | C-12 v6 map raster of the block | `<map>_rgb.tif` | You supply it. |
 | World bundle of OpenStreetMap layers | `osm/<layer>.geojson` in WGS84 for each of the eight `bundle.OSM_LAYERS` | You supply it, covering `aoi.BUNDLE_BBOX_WGS84`. |
 | Bare-earth surface of the block, read by the flight harness | `calcity_dem.tif` under `SEARCH_CALCITY_TILES` | You supply it from public USGS 3DEP data. See [`docs/data.md`](../../docs/data.md#flight-harness-dem). |
@@ -64,7 +65,7 @@ defaults to `SEARCH_CALCITY_TILES`.
 
 The reviewed set is derived: a corpus row is reviewed when its first target
 position lies within 0.2 m of a position that `ground_truth.json` lists on
-its own map. To write the set's episode IDs, one per line:
+its own map and `withdrawn_episodes.json` does not name its episode ID. To write the set's episode IDs, one per line:
 
 ```sh
 mkdir -p output && python -m benchmarks.calcity.data_prep.reviewed > output/reviewed_episodes.txt

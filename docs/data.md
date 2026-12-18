@@ -53,8 +53,8 @@ For the variables that relocate each part and for the bench itself, see
 ## Cal City
 
 The corpus (`benchmarks/calcity/data/calcity.json`) and the positions of its
-reviewed targets (`benchmarks/calcity/data_prep/authoring/ground_truth.json`)
-ship with the repository. You supply two inputs:
+reviewed targets (`benchmarks/calcity/data_prep/authoring/ground_truth.json`,
+with `withdrawn_episodes.json` beside it) ship with the repository. You supply two inputs:
 
 - The C-12 v6 map raster of the block, `<map>_rgb.tif`.
 - A world bundle of OpenStreetMap layers over the block

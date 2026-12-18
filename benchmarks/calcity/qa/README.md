@@ -6,7 +6,7 @@ experiment flies.
 
 | File | Contents |
 |---|---|
-| `mask_qa.csv` | One line per reviewed episode: corpus row, episode ID, where its shape comes from, the prompt, and blank `verdict` and `note` columns |
+| `mask_qa.csv` | One line per episode the review read, the reviewed set and the lines whose verdict is `drop`: corpus row, episode ID, where its shape comes from, the prompt, and blank `verdict` and `note` columns |
 | `../data/calcity.json` | Corpus. Row `row` of this array is the pair: `descriptions[0]` is the prompt, and the shape is `target_mask` or a linked object |
 | `objects.json` | Linked object contours, under `$SEARCH_CALCITY_DATA/data/cityrefer/` (built by `data_prep/build_objects_json.py`; not in git) |
 
@@ -27,8 +27,8 @@ The `shape` column says where each target's shape comes from:
 
 | `shape` | Lines | Source |
 |---|---|---|
-| `target_mask` | 1,074 | A polygon drawn in the row |
-| `object <ids>` | 26 | The contour of the linked object in `objects.json` (the "house on the corner of" prompts) |
+| `target_mask` | 1,064 reviewed, 10 dropped | A polygon drawn in the row |
+| `object <ids>` | 26, all dropped | The contour of the linked object in `objects.json` (the "house on the corner of" prompts) |
 
 In scoring, a linked object's contour wins over a drawn `target_mask`
 (`benchmarks/citynav/eval.py`).
@@ -43,7 +43,7 @@ In scoring, a linked object's contour wins over a drawn `target_mask`
    | `mask`, drawn shape | Edit `target_mask`: a list of `[x, y]` vertices in metres, in the task frame (x east, y north). |
    | `mask`, `object` row | Point `object_ids` at the right object, or empty `object_ids` and draw a `target_mask`. |
    | `prompt` | Edit `descriptions[0]`. |
-   | `drop` | Remove the row's key from `data_prep/authoring/ground_truth.json`, and lower `REVIEWED_N` in `tests/test_reviewed_episodes.py` to match. Some targets carry several prompts (1,100 prompts over 982 targets), and removing a key drops every row on that target. |
+   | `drop` | Remove the row's key from `data_prep/authoring/ground_truth.json`, and lower `REVIEWED_N` in `tests/test_reviewed_episodes.py` to match. Some targets carry several prompts (1,064 prompts over 969 targets), and removing a key drops every row on that target: where another row on the target stays, add the row's episode ID to `data_prep/authoring/withdrawn_episodes.json` instead. |
 
 2. If the fix moves the target point, update its key in `ground_truth.json`
    to match. A row is in the reviewed set only while its
