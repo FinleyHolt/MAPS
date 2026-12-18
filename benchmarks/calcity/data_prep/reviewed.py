@@ -4,8 +4,7 @@
 ``ground_truth.json`` lists the position of each reviewed target,
 ``<map>::<x>:<y>``. A corpus row is reviewed when its ``target_positions[0]``
 lies within ``TOL_M`` of a listed position on its own map, unless
-``withdrawn_episodes.json`` names its episode id: a row review withdrew whose
-target another reviewed row describes. The list feeds
+``withdrawn_episodes.json`` names its episode id: a row review withdrew. The list feeds
 ``bench_fullset --episode-allowlist``, which applies it before the seeded
 shuffle::
 

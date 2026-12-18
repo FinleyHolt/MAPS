@@ -34,7 +34,7 @@ row,episode_id,shape,prompt,verdict,note
 32,calcity::33#32,target_mask,A red parked car in front of the house on Quezon Avenue. East of Orchid Drive and West of North Loop Boulevard.,,
 33,calcity::34#33,target_mask,A blue parked car outside the house on Quezon Avenue. South facing house. east of 85th Street and west of Orchid Drive.,mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09)"
 34,calcity::35#34,target_mask,"A red parked car, north facing off of Jimson Avenue, east of 85th Street and west of Orchid Drive.",mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09); saved as the pin is wrong, so the pin lies outside the mask"
-35,calcity::36#35,target_mask,"A red parked car outside a south-facing home on the corner of Quezon Avenue and 85th Street, just north of Quezon Avenue and East of 85th Street.",,flagged by the reviewer on 2026-11-21: the sentence does not name the pinned place
+35,calcity::36#35,target_mask,"A red parked car outside a south-facing home on the corner of Quezon Avenue and 85th Street, just north of Quezon Avenue and East of 85th Street.",drop,flagged by the reviewer on 2026-11-21: the sentence does not name the pinned place; withdrawn in review: flagged by the reviewer as a known issue in the footprint pass of 2026-11-21 (MAPS 89163465): the mask is untouched and the pin lies outside it; omitted after collection
 36,calcity::37#36,target_mask,A circular swimming pool in the backyard of a house on Quezon Avenue.,drop,"omitted from the capacity study (reviewer flag of 2026-11-04, the masks-to-check sheet): flagged: the sentence names more than one place; the pin sits 262 m from the only drawn pool"
 37,calcity::38#37,target_mask,"A red-roofed house with two roof sections south-facing on Heather Avenue, west of 85th Street, and east of 83rd.",mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09)"
 38,calcity::39#38,target_mask,"First house on the corner of Heather Avenue and 90th Street, south-facing.",,
@@ -128,7 +128,7 @@ row,episode_id,shape,prompt,verdict,note
 127,calcity::128#127,target_mask,Red-roofed shed in the backyard of the house on Glade Avenue. Swimming pool in the backyard too.,mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09)"
 128,calcity::129#128,target_mask,"Solar panels on top of the house on 87th Street east facing, gray roof with two roof sections.",,
 129,calcity::130#129,target_mask,"South-facing house with two roof sections and a solar panel on Glade Avenue, south-facing towards a shed with a red roof across the street.",,
-130,calcity::131#130,target_mask,"Solar panels on top of a two-roofed house on Glade Avenue, south facing.",,flagged by the reviewer on 2026-11-27: multiple locations
+130,calcity::131#130,target_mask,"Solar panels on top of a two-roofed house on Glade Avenue, south facing.",drop,flagged by the reviewer on 2026-11-27: multiple locations; withdrawn in review: flagged: multiple locations
 131,calcity::132#131,target_mask,Rectangular pool in the backyard of a house on Glade Avenue. A shed next to it as well.,,
 132,calcity::133#132,target_mask,"White-roofed house, north-facing on Glade Avenue, with no immediate neighbors towards the east or west of it.",mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09); saved as the pin is wrong, so the pin lies outside the mask"
 133,calcity::134#133,target_mask,One of two houses on Moss Avenue. This one has a small round swimming pool in the backyard.,mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09)"
@@ -158,21 +158,21 @@ row,episode_id,shape,prompt,verdict,note
 157,calcity::158#157,target_mask,Parking lot off of California City Boulevard for the Ace Hardware store.,,
 158,calcity::159#158,target_mask,Several solar panels on top of the Ace Hardware store on California City Boulevard.,,
 159,calcity::160#159,target_mask,"Large light blue swimming pool in the backyard of a house, south-facing on Catalpa Avenue.",,
-160,calcity::161#160,target_mask,House south-facing off of Catalpa Avenue with a pool in the backyard. East of 72nd Street.,,flagged by the reviewer on 2026-11-23: multiple
+160,calcity::161#160,target_mask,House south-facing off of Catalpa Avenue with a pool in the backyard. East of 72nd Street.,drop,flagged by the reviewer on 2026-11-23: multiple; withdrawn in review: flagged: multiple
 161,calcity::162#161,target_mask,"Swimming pool in the front yard of a house on Catalpa Avenue, small round and blue.",,
-162,calcity::163#162,target_mask,South facing house on Catalpa Avenue with a swimming pool in the front yard. East of 72nd Street.,,flagged by the reviewer on 2026-11-24: does not name the location
+162,calcity::163#162,target_mask,South facing house on Catalpa Avenue with a swimming pool in the front yard. East of 72nd Street.,drop,flagged by the reviewer on 2026-11-24: does not name the location; withdrawn in review: flagged: does not name the location
 163,calcity::164#163,target_mask,A large rectangular light blue swimming pool in the backyard of a house on Catalpa Avenue.,,
 164,calcity::165#164,target_mask,A house south-facing on Catalpa Avenue with a rectangular swimming pool in the backyard. East of 72nd Street.,,
 165,calcity::166#165,target_mask,Parking lot for Victor Plaza off of California City Boulevard.,,
 166,calcity::167#166,target_mask,"East-facing house on Hugo Way south of Columbine Avenue, with solar panels on top. Two homes on Hugo Way have solar panels on top. This is the northern-most home.",,
 167,calcity::168#167,target_mask,"East-facing house on Hugo Way south of Columbine Avenue, with solar panels on top. Two homes on Hugo Way have solar panels on top. This is the southern-most home.",mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09)"
 168,calcity::169#168,target_mask,"East-facing house on Hugo Way south of Columbine Avenue, with solar panels on top and no immediate neighbor towards the right of it or south of it.",mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09)"
-169,calcity::170#169,target_mask,"Solar panels on top of a house on Hugo Way, south of Columbine Avenue.",,flagged by the reviewer on 2026-12-10: the sentence names more than one place: the house next door (calcity::171#-172) has the same sentence
-170,calcity::171#170,target_mask,"Solar panels on top of a house on Hugo Way, south of Columbine Avenue.",,flagged by the reviewer on 2026-11-21: the sentence names more than one place
+169,calcity::170#169,target_mask,"Solar panels on top of a house on Hugo Way, south of Columbine Avenue.",drop,flagged by the reviewer on 2026-12-10: the sentence names more than one place: the house next door (calcity::171#-172) has the same sentence; withdrawn in review: flagged: the sentence names more than one place: the house next door (calcity::171#-172) has the same sentence
+170,calcity::171#170,target_mask,"Solar panels on top of a house on Hugo Way, south of Columbine Avenue.",drop,flagged by the reviewer on 2026-11-21: the sentence names more than one place; withdrawn in review: flagged by the reviewer as a known issue in the footprint pass of 2026-11-21 (MAPS 89163465): the mask is untouched and the pin lies outside it; omitted after collection
 171,calcity::172#171,target_mask,"Red-roofed house with several roof sections on Xavier Avenue, north-facing, with no immediate neighbors to the left or right of it, facing into 73rd Street.",,
 172,calcity::173#172,target_mask,"Grey roofed house with several roof sections, north facing on Xavier Avenue, with no immediate neighbors towards the left or right of it.",,
 173,calcity::174#173,target_mask,Solar panels on top of a red-roofed house on Xavier Avenue.,mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09)"
-174,calcity::175#174,target_mask,Small round light blue swimming pool in the backyard of a house on Columbine Avenue.,,flagged by the reviewer on 2026-11-24: does not match the location
+174,calcity::175#174,target_mask,Small round light blue swimming pool in the backyard of a house on Columbine Avenue.,drop,flagged by the reviewer on 2026-11-24: does not match the location; withdrawn in review: flagged: does not match the location
 175,calcity::176#175,target_mask,"House on Columbine Avenue, south facing, almost at the corner of Columbine and 74th Street. It has no immediate neighbors towards the left or right. It has a swimming pool in the backyard and solar panels on top.",,
 176,calcity::177#176,target_mask,Solar panels on top of a house on Columbine Avenue.,,
 177,calcity::178#177,target_mask,A plot of trees at the corner of Landis Drive and Short Way.,,
@@ -181,9 +181,9 @@ row,episode_id,shape,prompt,verdict,note
 180,calcity::181#180,target_mask,Large light blue swimming pool in the backyard of a house on Wisteria Street.,,
 181,calcity::182#181,target_mask,House on Wisteria Street with a pool in the backyard and a parking lot in the front.,,
 182,calcity::183#182,target_mask,Parking lot in front of a house on Wisteria Street.,mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09)"
-183,calcity::184#183,target_mask,Several airplanes next to a runway at the airport.,,flagged by the reviewer on 2026-11-24: cannot be seen from imagery
-184,calcity::185#184,target_mask,Southernmost airplane. This one is fully blue.,,flagged by the reviewer on 2026-11-21: the clue cannot be read from the imagery
-185,calcity::186#185,target_mask,The northeastern most airplane. This one has blue wings but a wide body.,,flagged by the reviewer on 2026-11-24: imagery cannot be read
+183,calcity::184#183,target_mask,Several airplanes next to a runway at the airport.,drop,flagged by the reviewer on 2026-11-24: cannot be seen from imagery; withdrawn in review: flagged: cannot be seen from imagery
+184,calcity::185#184,target_mask,Southernmost airplane. This one is fully blue.,drop,flagged by the reviewer on 2026-11-21: the clue cannot be read from the imagery; withdrawn in review: flagged by the reviewer as a known issue in the footprint pass of 2026-11-21 (MAPS 89163465): the mask is untouched and the pin lies outside it; omitted after collection
+185,calcity::186#185,target_mask,The northeastern most airplane. This one has blue wings but a wide body.,drop,flagged by the reviewer on 2026-11-24: imagery cannot be read; withdrawn in review: flagged: imagery cannot be read
 186,calcity::187#186,target_mask,Large and rectangular green playing field next to a baseball diamond and solar panel grid.,,
 187,calcity::188#187,target_mask,A baseball diamond playing field at the corner of Mendiburu Road and Rusche Boulevard. Next to another large rectangular grass playing field and a solar panel grid.,,
 188,calcity::189#188,target_mask,Large solar panel grid on Mendiburu Road next to a large rectangular grass playing field and a baseball diamond.,,
@@ -203,9 +203,9 @@ row,episode_id,shape,prompt,verdict,note
 202,calcity::203#202,target_mask,A small set of solar panels on the roof of a gray-roofed house on Quezon Avenue.,,
 203,calcity::204#203,target_mask,Solar panels on the roof of a house on the corner of South Loop Boulevard and Ironwood Avenue.,mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09)"
 204,calcity::205#204,target_mask,A rectangular swimming pool in the backyard of a house on South Loop Boulevard.,,
-205,calcity::206#205,target_mask,house on the corner of Village Center Drive and Lakeview Drive.,,flagged by the reviewer on 2026-11-24: multiple match
+205,calcity::206#205,target_mask,house on the corner of Village Center Drive and Lakeview Drive.,drop,flagged by the reviewer on 2026-11-24: multiple match; withdrawn in review: flagged: multiple match
 206,calcity::207#206,target_mask,the red roofed house on the corner of Village Court and West Lake Drive.,,
-207,calcity::208#207,target_mask,"House on the corner of Lewis Avenue and Sarah Street, gray-roofed with several roof sections.",,flagged by the reviewer on 2026-11-24: sentence names multiple locations
+207,calcity::208#207,target_mask,"House on the corner of Lewis Avenue and Sarah Street, gray-roofed with several roof sections.",drop,flagged by the reviewer on 2026-11-24: sentence names multiple locations; withdrawn in review: flagged: sentence names multiple locations
 208,calcity::209#208,target_mask,the back parking lot of the California City Police Department off of Hacienda Boulevard.,,
 209,calcity::210#209,target_mask,The northeast facing baseball diamond off of Village Parkway.,,
 210,calcity::211#210,target_mask,The light blue rectangular pool in the backyard of a house on Conklin Court.,mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09)"
@@ -231,8 +231,8 @@ row,episode_id,shape,prompt,verdict,note
 230,calcity::231#230,target_mask,Solar panels on the roof of a house on the corner of 81st Street and Lime Avenue.,,
 231,calcity::232#231,target_mask,"A south facing house on the corner of Lime Avenue and Redwood Boulevard. Across the street towards the west side is Neuralia Road, and towards the east is 81st Street.",,
 232,calcity::233#232,target_mask,A large north facing house with a grey roof and solar panels on top. The house is on Great Circle Drive and has a pool in the backyard.,,
-233,calcity::234#233,target_mask,Solar panels on top of a house on Great Circle Drive.,,flagged by the reviewer on 2026-11-27: multiple locations
-234,calcity::235#234,target_mask,A swimming pool in the backyard of a house on Great Circle Drive.,,flagged by the reviewer on 2026-11-27: multiple
+233,calcity::234#233,target_mask,Solar panels on top of a house on Great Circle Drive.,drop,flagged by the reviewer on 2026-11-27: multiple locations; withdrawn in review: flagged: multiple locations
+234,calcity::235#234,target_mask,A swimming pool in the backyard of a house on Great Circle Drive.,drop,flagged by the reviewer on 2026-11-27: multiple; withdrawn in review: flagged: multiple
 235,calcity::236#235,target_mask,A north facing house on Jacaranda Avenue with a green turf field as the backyard. Dean Court and Lime Avenue are nearby toward the house's south side.,mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09); saved as the pin is wrong, so the pin lies outside the mask"
 236,calcity::237#236,target_mask,A green turf field as the backyard of a house off of Jacaranda Avenue.,,
 237,calcity::238#237,target_mask,A junkyard off of the south side of Lime Avenue. It is just southeast of Graham Street.,,
@@ -241,7 +241,7 @@ row,episode_id,shape,prompt,verdict,note
 240,calcity::241#240,target_mask,The most eastern house on the north side of Lime Avenue that is within the confines of Graham Street. This house has solar panels on top.,,
 241,calcity::242#241,target_mask,Solar panels on top of a house on the south side of Lime Avenue.,,
 242,calcity::243#242,target_mask,A south facing house with solar panels on the corner of Medio Street and Ironwood Avenue.,,
-243,calcity::244#243,target_mask,A south facing house on Ironwood Avenue southeast of Medio Street. This house has a pool in the backyard.,,flagged by the reviewer on 2026-11-27: multiple
+243,calcity::244#243,target_mask,A south facing house on Ironwood Avenue southeast of Medio Street. This house has a pool in the backyard.,drop,flagged by the reviewer on 2026-11-27: multiple; withdrawn in review: flagged: multiple
 244,calcity::245#244,target_mask,A rectangular swimming pool in the backyard of a south facing house on Ironwood Avenue.,,
 245,calcity::246#245,target_mask,"A house on a corner of two streets. Jacaranda Avenue on its south side and Ironwood Avenue on its north side, and east of Medio Street.",,
 246,calcity::247#246,target_mask,A north facing house off of Lime Avenue with two swimming pools in the backyard. Just north of Manzanita Avenue.,,
@@ -284,11 +284,11 @@ row,episode_id,shape,prompt,verdict,note
 283,calcity::284#283,target_mask,A small round swimming pool in the backyard of a house on 88th Street. The house has no immediate neighbors on all sides.,,
 284,calcity::285#284,target_mask,Solar panels on the roof of a house on 88th Street. The house has no immediate neighbors on all sides.,,
 285,calcity::286#285,target_mask,"A north facing house off of an unnamed street that connects 88th Street to Lime Avenue. This house has no neighbors on either side, but is directly across from a red roofed house with some solar panels.",,
-286,calcity::287#286,target_mask,"A south facing house with solar panels off of an unnamed street that connects 88th Street to Lime Avenue. This house has a neighbor on its east side, but not its west side. It is also directly across from a grey roofed house with no neighbors on either side.",,flagged by the reviewer on 2026-11-27: prompt does not match location
+286,calcity::287#286,target_mask,"A south facing house with solar panels off of an unnamed street that connects 88th Street to Lime Avenue. This house has a neighbor on its east side, but not its west side. It is also directly across from a grey roofed house with no neighbors on either side.",drop,flagged by the reviewer on 2026-11-27: prompt does not match location; withdrawn in review: flagged: prompt does not match location
 287,calcity::288#287,target_mask,A west facing house on the corner of Airway Boulevard and Lime Avenue. This house has an immediate neighbor on its north side. Lime Avenue separates this house from its southern neighbor.,,
 288,calcity::289#288,target_mask,A house on the corner of Lime Avenue and Airway Boulevard. Lime Avenue is on its south and Airway Boulevard on its east side.,,
 289,calcity::290#289,target_mask,A house on the corner of Airway Boulevard and Lime Avenue. Lime Avenue is on its north side and Airway Boulevard is on its east side.,,
-290,calcity::291#290,target_mask,A south facing house on the corner of Manzanita Avenue and 86th Street.,,flagged by the reviewer on 2026-11-24: sentence names multiple
+290,calcity::291#290,target_mask,A south facing house on the corner of Manzanita Avenue and 86th Street.,drop,flagged by the reviewer on 2026-11-24: sentence names multiple; withdrawn in review: flagged: sentence names multiple
 291,calcity::292#291,target_mask,"One of several south facing houses on Nipa Avenue. However, this house is the closest to 90th Street which is on its east side.",,
 292,calcity::293#292,target_mask,"One of a few north facing houses on Nipa Avenue. However, this house is the closest to 90th Street which is on its east side.",,
 293,calcity::294#293,target_mask,The closest east facing house on 90th Street to Nipa Avenue.,,
@@ -309,7 +309,7 @@ row,episode_id,shape,prompt,verdict,note
 308,calcity::309#308,target_mask,A rectangular pool in the backyard of a south-facing house on Lime Avenue just west of 94th Street.,,
 309,calcity::310#309,target_mask,South facing house on an unnamed street with a square pool in the backyard. This unnamed street is between 88th Street and 90th Street.,mask,mask redrawn by the reviewer and copied into calcity.json (needs-review queue); sentence answered right
 310,calcity::311#310,target_mask,A square pool in the backyard of a south-facing house between 88th and 90th Street.,,
-311,calcity::312#311,target_mask,A rectangular pool in the backyard of a south-facing house between 88th and 90th Street.,,flagged by the reviewer on 2026-11-27: multiple locations
+311,calcity::312#311,target_mask,A rectangular pool in the backyard of a south-facing house between 88th and 90th Street.,drop,flagged by the reviewer on 2026-11-27: multiple locations; withdrawn in review: flagged: multiple locations
 312,calcity::313#312,target_mask,South facing house on an unnamed street with a rectangular pool in the backyard. This unnamed street is between 88th Street and 90th Street.,,
 313,calcity::314#313,target_mask,"An east-facing house off of 94th Street, immediately north of Lime Avenue.",,
 314,calcity::315#314,target_mask,A north-facing red-roofed house off of Peach Avenue. This is the easternmost north-facing house on Peach Avenue.,,
@@ -360,7 +360,7 @@ row,episode_id,shape,prompt,verdict,note
 359,calcity::360#359,target_mask,An east facing house on 88th Street two houses north from Lime Avenue.,,
 360,calcity::361#360,target_mask,A west facing house on Airway Boulevard one house north from Lime Avenue.,mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09)"
 361,calcity::362#361,target_mask,A west facing house on Airway Boulevard two houses north of Lime Avenue with a small round pool in the backyard.,drop,omitted from the capacity study (needs-review queue): flagged: the sentence names more than one place; answered wrong in review sheet capacity_study_first_80
-362,calcity::363#362,target_mask,A small round swimming pool in the backyard of a west facing house on Airway Boulevard a few lots north of Lime Avenue.,,flagged by the reviewer on 2026-11-21: the sentence does not name the pinned place
+362,calcity::363#362,target_mask,A small round swimming pool in the backyard of a west facing house on Airway Boulevard a few lots north of Lime Avenue.,drop,flagged by the reviewer on 2026-11-21: the sentence does not name the pinned place; withdrawn in review: flagged by the reviewer as a known issue in the footprint pass of 2026-11-21 (MAPS 89163465): the mask is untouched and the pin lies outside it; omitted after collection
 363,calcity::364#363,target_mask,A north facing house at the south ending of 88th Street.,mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09)"
 364,calcity::365#364,target_mask,A north facing house on Peach Avenue to the east of 90th Street. This house is the closest to 90th Street out of all other north facing homes on the east side of 90th Street.,mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09)"
 365,calcity::366#365,target_mask,A west facing house on Neuralia Road. This house is the northern most house on Neuralia Road that is still south of Great Circle Drive.,mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09)"
@@ -416,7 +416,7 @@ row,episode_id,shape,prompt,verdict,note
 415,calcity::416#415,target_mask,The only north-facing house on Dogwood Avenue with a large round swimming pool in the backyard that is east of 84th Street.,,
 416,calcity::417#416,target_mask,"A large, round swimming pool in the backyard of a north-facing house on Dogwood Avenue, east of 84th Street.",,
 417,calcity::418#417,target_mask,A set of buildings north east of the airport.,,
-418,calcity::419#418,target_mask,A truck yard adjacent to the airport.,,flagged by the reviewer on 2026-11-24: imagery cannot be read
+418,calcity::419#418,target_mask,A truck yard adjacent to the airport.,drop,flagged by the reviewer on 2026-11-24: imagery cannot be read; withdrawn in review: flagged: imagery cannot be read
 419,calcity::420#419,target_mask,A large white-roofed building east of Da Vinci Place Road. This building is east facing.,,
 420,calcity::421#420,target_mask,A large white-roofed rectangular building off of Voisin Place.,,
 421,calcity::422#421,target_mask,A large rectangular white-roofed building directly east of Post Court road.,,
@@ -494,7 +494,7 @@ row,episode_id,shape,prompt,verdict,note
 493,calcity::494#493,target_mask,A north-facing house on Sherwood Avenue with a small round pole in the backyard. This house is north of Forest Boulevard and east of 83rd Street.,mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09)"
 494,calcity::495#494,target_mask,A small round swimming pool in the backyard of a north-facing house on Sherwood Avenue.,mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09); saved as the pin is wrong, so the pin lies outside the mask"
 495,calcity::496#495,target_mask,A rectangular north-facing house on Sherwood Avenue. It is a couple of lots east of 83rd Street and north of Forest Boulevard.,,
-496,calcity::497#496,target_mask,A small junkyard near the corner of Glade Avenue and 84th Street.,,flagged by the reviewer on 2026-11-27: pin does not match prompt
+496,calcity::497#496,target_mask,A small junkyard near the corner of Glade Avenue and 84th Street.,drop,flagged by the reviewer on 2026-11-27: pin does not match prompt; withdrawn in review: flagged: pin does not match prompt
 497,calcity::498#497,target_mask,A small car lot off of 83rd Street between Forest Boulevard and Sherwood Avenue.,,
 498,calcity::499#498,target_mask,A large L-shaped house on Underwood Avenue. This house is south-facing and several houses east of 85th Street. This house also has solar panels on its roof.,,
 499,calcity::500#499,target_mask,"Solar panels on top of a south-facing house on Underwood Avenue, and several houses east of 85th Street.",,
@@ -538,7 +538,7 @@ row,episode_id,shape,prompt,verdict,note
 537,calcity::538#537,target_mask,"A west-facing, rectangular, white-roofed house on Manzanita Avenue. This house has solar panels on its roof as well.",,
 538,calcity::539#538,target_mask,Solar panels on top of a rectangular white-roofed house on Manzanita Avenue. The house the satellites belong to is west-facing.,mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09)"
 539,calcity::540#539,target_mask,"A west-facing house on Manzanita Avenue. This house has no immediate neighbors towards the north or south, but it is very close to Peach Avenue, which is on the same block as this house.",,
-540,calcity::541#540,target_mask,"A west-facing house on Manzanita Avenue, just south of Peach Avenue, with empty plots of land on it towards the north, south, and east fence lines.",,flagged by the reviewer on 2026-11-29: does not match location
+540,calcity::541#540,target_mask,"A west-facing house on Manzanita Avenue, just south of Peach Avenue, with empty plots of land on it towards the north, south, and east fence lines.",drop,flagged by the reviewer on 2026-11-29: does not match location; withdrawn in review: flagged: does not match location
 541,calcity::542#541,target_mask,The very last west-facing house on Manzanita Avenue. This house lives at the corner of Manzanita Avenue and Redwood Boulevard.,,
 542,calcity::543#542,target_mask,A south-facing house longitudinally between Viburnum Avenue and Evergreen Avenue. This house is immediately northwest of 86th Street's end point.,,
 543,calcity::544#543,target_mask,A house at the corner of North Loop Boulevard and 98th street. This house is west of 98th street.,,
@@ -547,7 +547,7 @@ row,episode_id,shape,prompt,verdict,note
 546,calcity::547#546,target_mask,A south facing house at the corner of Sally Avenue and 98th street.,,
 547,calcity::548#547,target_mask,A house at the corner of Irene Avenue and 98th street. This house has a pool in the backyard.,mask,"mask redrawn again by the reviewer on 2026-11-04 for the masks-to-check sheet and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-11-04)"
 548,calcity::549#548,target_mask,A small round swimming pool in the backyard of a house at the corner of Irene Avenue and 98th street.,,
-549,calcity::550#549,target_mask,A north facing house at the corner of Irene Avenue and 98th street. This house has no immediate neighbor to its east side because its an empty plot of land.,,flagged by the reviewer on 2026-11-24: sentence does not name location
+549,calcity::550#549,target_mask,A north facing house at the corner of Irene Avenue and 98th street. This house has no immediate neighbor to its east side because its an empty plot of land.,drop,flagged by the reviewer on 2026-11-24: sentence does not name location; withdrawn in review: flagged: sentence does not name location
 550,calcity::551#550,target_mask,A south facing house with solar panels at the corner of Irene Avenue and 98th street.,,
 551,calcity::552#551,target_mask,Solar panels on top of a south facing house on the corner of Irene Avenue and 98th street.,mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09)"
 552,calcity::553#552,target_mask,A small L-shaped house at the corner of Irene Avenue and 98th street. This house is south facing.,,
@@ -568,7 +568,7 @@ row,episode_id,shape,prompt,verdict,note
 567,calcity::568#567,target_mask,"A rectangular swimming pool in the backyard of a house nearby the north end of Ethel Street, but on the east side by one home over.",mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09); saved as the pin is wrong, so the pin lies outside the mask"
 568,calcity::569#568,target_mask,A large boxy house at the north end of Ethel Street. This house is north facing and directly east of Ethel Street.,,
 569,calcity::570#569,target_mask,A large house at the north end of Ethel Street. This house is north facing and directly west of Ethel Street.,,
-570,calcity::571#570,target_mask,A house at the very end of Ethel Street on the north side. This house is south facing and looking directly through the street.,,flagged by the reviewer on 2026-11-21: the clue cannot be read from the imagery
+570,calcity::571#570,target_mask,A house at the very end of Ethel Street on the north side. This house is south facing and looking directly through the street.,drop,flagged by the reviewer on 2026-11-21: the clue cannot be read from the imagery; withdrawn in review: flagged by the reviewer as a known issue in the footprint pass of 2026-11-21 (MAPS 89163465): the mask is untouched and the pin lies outside it; omitted after collection
 571,calcity::572#571,target_mask,A south facing house just northeast of the northern end of Ethel Street. This house has a large swimming pool in the backyard. Towards the east side of this house are two more homes on the block with swimming pools in the backyard.,,
 572,calcity::573#572,target_mask,A large swimming pool in the backyard of a house south facing  just northeast of the northern end of Ethel Street. Towards the east side of this swimming pool are two more homes on the block with swimming pools in the backyard.,mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09); saved as the pin is wrong, so the pin lies outside the mask"
 573,calcity::574#573,target_mask,A north facing house at the corner of Karen Avenue and Shaw Street. This house is just east of Shaw Street.,,
@@ -728,7 +728,7 @@ row,episode_id,shape,prompt,verdict,note
 1234,calcity::1235#1234,target_mask,The cul-de-sac at the end of Keller Court.,,
 1235,calcity::1236#1235,target_mask,The cul-de-sac at the end of Kenyon Court.,,
 1236,calcity::1237#1236,target_mask,The cul-de-sac at the end of Lehigh Street.,,
-1237,calcity::1238#1237,target_mask,The cul-de-sac at the end of Ley Place.,,flagged by the reviewer on 2026-11-21: the clue cannot be read from the imagery
+1237,calcity::1238#1237,target_mask,The cul-de-sac at the end of Ley Place.,drop,flagged by the reviewer on 2026-11-21: the clue cannot be read from the imagery; withdrawn in review: flagged by the reviewer as a known issue in the footprint pass of 2026-11-21 (MAPS 89163465): the mask is untouched and the pin lies outside it; omitted after collection
 1238,calcity::1239#1238,target_mask,The cul-de-sac at the end of Lilienthal Court.,,
 1241,calcity::1242#1241,target_mask,The cul-de-sac at the end of Louise Court.,,
 1244,calcity::1245#1244,target_mask,The cul-de-sac at the end of Marlin Street.,,
@@ -796,8 +796,8 @@ row,episode_id,shape,prompt,verdict,note
 1671,calcity::1672#1671,target_mask,The intersection of 87th Street and Redwood Boulevard.,,
 1684,calcity::1685#1684,target_mask,The intersection of 88th Street and Lime Avenue.,,
 1705,calcity::1706#1705,target_mask,The intersection of 89th Street and Columbine Avenue.,,
-1709,calcity::1710#1709,target_mask,The intersection of 89th Street and Fuchsia Avenue.,,flagged by the reviewer on 2026-12-10: the sentence names more than one place: these two streets also meet 65 m away (calcity::1711#-1712)
-1713,calcity::1714#1713,target_mask,The intersection of 89th Street and Lupine Loop Drive.,mask,mask redrawn by the reviewer and copied into calcity.json (needs-review queue); sentence answered right; flagged by the reviewer on 2026-12-10: the sentence names more than one place: these two streets also meet 63 m away (calcity::1715#-1716)
+1709,calcity::1710#1709,target_mask,The intersection of 89th Street and Fuchsia Avenue.,drop,flagged by the reviewer on 2026-12-10: the sentence names more than one place: these two streets also meet 65 m away (calcity::1711#-1712); withdrawn in review: flagged: the sentence names more than one place: these two streets also meet 65 m away (calcity::1711#-1712)
+1713,calcity::1714#1713,target_mask,The intersection of 89th Street and Lupine Loop Drive.,drop,mask redrawn by the reviewer and copied into calcity.json (needs-review queue); sentence answered right; flagged by the reviewer on 2026-12-10: the sentence names more than one place: these two streets also meet 63 m away (calcity::1715#-1716); withdrawn in review: flagged: the sentence names more than one place: these two streets also meet 63 m away (calcity::1715#-1716)
 1727,calcity::1728#1727,target_mask,The intersection of 89th Street and Walpole Avenue.,,
 1729,calcity::1730#1729,target_mask,The intersection of 89th Street and Xavier Avenue.,,
 1744,calcity::1745#1744,target_mask,The intersection of 90th Street and Lime Avenue.,,
@@ -842,7 +842,7 @@ row,episode_id,shape,prompt,verdict,note
 2060,calcity::2061#2060,target_mask,The intersection of Calhoun Drive and Karen Place.,,
 2062,calcity::2063#2062,target_mask,The intersection of Calhoun Drive and North Loop Boulevard.,,
 2063,calcity::2064#2063,target_mask,The intersection of Calhoun Drive and Trumbull Street.,,
-2107,calcity::2108#2107,target_mask,The intersection of California City Boulevard and South Loop Boulevard.,,flagged by the reviewer on 2026-12-10: the sentence names more than one place: these two streets also meet 3.3 km away (calcity::2109#-2110)
+2107,calcity::2108#2107,target_mask,The intersection of California City Boulevard and South Loop Boulevard.,drop,flagged by the reviewer on 2026-12-10: the sentence names more than one place: these two streets also meet 3.3 km away (calcity::2109#-2110); withdrawn in review: flagged: the sentence names more than one place: these two streets also meet 3.3 km away (calcity::2109#-2110)
 2118,calcity::2119#2118,target_mask,The intersection of California City Boulevard and Yale Avenue.,,
 2136,calcity::2137#2136,target_mask,The intersection of Camille Court and Ives Drive.,,
 2153,calcity::2154#2153,target_mask,The intersection of Charles Place and Edward Street.,ok,sentence and outline answered right (needs-review queue)
@@ -862,7 +862,7 @@ row,episode_id,shape,prompt,verdict,note
 2236,calcity::2237#2236,target_mask,The intersection of Dennis Street and Quick Drive.,,
 2237,calcity::2238#2237,target_mask,The intersection of Dennis Street and Sloan Drive.,,
 2245,calcity::2246#2245,target_mask,The intersection of Desert Butte Boulevard and Sylvan Way.,,
-2246,calcity::2247#2246,target_mask,The intersection of Desert Jade Circle and Doris Slater Court.,,flagged by the reviewer on 2026-12-10: the sentence names more than one place: these two streets also meet 46 m away (calcity::2248#-2249)
+2246,calcity::2247#2246,target_mask,The intersection of Desert Jade Circle and Doris Slater Court.,drop,flagged by the reviewer on 2026-12-10: the sentence names more than one place: these two streets also meet 46 m away (calcity::2248#-2249); withdrawn in review: flagged: the sentence names more than one place: these two streets also meet 46 m away (calcity::2248#-2249)
 2251,calcity::2252#2251,target_mask,The intersection of Diane Court and Diane Place.,,
 2255,calcity::2256#2255,target_mask,The intersection of Dogbane Avenue and Orchid Drive.,,
 2262,calcity::2263#2262,target_mask,The intersection of Dolphin Court and South Garibaldi Drive.,,
@@ -882,7 +882,7 @@ row,episode_id,shape,prompt,verdict,note
 2342,calcity::2343#2342,target_mask,The intersection of Garibaldi Court and Sheridan Street.,mask,mask redrawn by the reviewer and copied into calcity.json (needs-review queue); sentence answered right
 2343,calcity::2344#2343,target_mask,The intersection of Garibaldi Place and Jeremy Drive.,,
 2345,calcity::2346#2345,target_mask,The intersection of Georgetown Street and Harvard Avenue.,mask,mask redrawn by the reviewer and copied into calcity.json (needs-review queue); sentence answered right
-2347,calcity::2348#2347,target_mask,The intersection of Georgetown Street and Proctor Boulevard.,,flagged by the reviewer on 2026-12-10: the sentence names more than one place: these two streets also meet nearby (calcity::2350#-2351)
+2347,calcity::2348#2347,target_mask,The intersection of Georgetown Street and Proctor Boulevard.,drop,flagged by the reviewer on 2026-12-10: the sentence names more than one place: these two streets also meet nearby (calcity::2350#-2351); withdrawn in review: flagged: the sentence names more than one place: these two streets also meet nearby (calcity::2350#-2351)
 2352,calcity::2353#2352,target_mask,The intersection of Georgette Place and North Clover Drive.,,
 2359,calcity::2360#2359,target_mask,The intersection of Gloria Court and Gloria Drive.,,
 2360,calcity::2361#2360,target_mask,The intersection of Gloria Drive and Meg Court.,,
@@ -925,7 +925,7 @@ row,episode_id,shape,prompt,verdict,note
 2609,calcity::2610#2609,target_mask,The intersection of Lee Street and Wilson Drive.,,
 2617,calcity::2618#2617,target_mask,The intersection of Lehigh Street and South Loop Boulevard.,,
 2619,calcity::2620#2619,target_mask,The intersection of Lewis Avenue and Quick Drive.,,
-2622,calcity::2623#2622,target_mask,The intersection of Ley Place and Von Braun Way.,mask,"mask redrawn again by the reviewer on 2026-11-04 for the masks-to-check sheet and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-11-04); flagged by the reviewer on 2026-12-10: the sentence names more than one place: these two streets also meet 39 m away (calcity::2622#-2623)"
+2622,calcity::2623#2622,target_mask,The intersection of Ley Place and Von Braun Way.,drop,"mask redrawn again by the reviewer on 2026-11-04 for the masks-to-check sheet and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-11-04); flagged by the reviewer on 2026-12-10: the sentence names more than one place: these two streets also meet 39 m away (calcity::2622#-2623); withdrawn in review: flagged: the sentence names more than one place: these two streets also meet 39 m away (calcity::2622#-2623)"
 2627,calcity::2628#2627,target_mask,The intersection of Lime Avenue and Steward Court.,mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09)"
 2646,calcity::2647#2646,target_mask,The intersection of Lufbery Place and Rickenbacker Court.,mask,mask redrawn by the reviewer and copied into calcity.json (needs-review queue); sentence answered right
 2647,calcity::2648#2647,target_mask,The intersection of Lufbery Place and Rickthofen Court.,,
@@ -934,7 +934,7 @@ row,episode_id,shape,prompt,verdict,note
 2653,calcity::2654#2653,target_mask,The intersection of Lyn Street and Margery Avenue.,,
 2656,calcity::2657#2656,target_mask,The intersection of Lyn Street and Sally Avenue.,,
 2683,calcity::2684#2683,target_mask,The intersection of Mendiburu Road and Neuralia Road.,,
-2688,calcity::2689#2688,target_mask,The intersection of Mendiburu Road and Rusche Boulevard.,,flagged by the reviewer on 2026-12-10: the sentence names more than one place: these two streets also meet 88 m away (calcity::2690#-2691)
+2688,calcity::2689#2688,target_mask,The intersection of Mendiburu Road and Rusche Boulevard.,drop,flagged by the reviewer on 2026-12-10: the sentence names more than one place: these two streets also meet 88 m away (calcity::2690#-2691); withdrawn in review: flagged: the sentence names more than one place: these two streets also meet 88 m away (calcity::2690#-2691)
 2700,calcity::2701#2700,target_mask,The intersection of Metzger Court and Sprague Drive.,,
 2702,calcity::2703#2702,target_mask,The intersection of Mike Drive and Stanhill Avenue.,,
 2713,calcity::2714#2713,target_mask,The intersection of Mollison Court and Seversky Place.,,
@@ -952,7 +952,7 @@ row,episode_id,shape,prompt,verdict,note
 2794,calcity::2795#2794,target_mask,The intersection of Pebble Beach Drive and Windsong Street.,,
 2797,calcity::2798#2797,target_mask,The intersection of Poncho Place and Sprague Drive.,,
 2804,calcity::2805#2804,target_mask,The intersection of Post Court and Seversky Place.,,
-2810,calcity::2811#2810,target_mask,The intersection of Putter Court and Windsong Street.,,flagged by the reviewer on 2026-12-10: the sentence names more than one place: these two streets also meet 72 m away (calcity::2810#-2811)
+2810,calcity::2811#2810,target_mask,The intersection of Putter Court and Windsong Street.,drop,flagged by the reviewer on 2026-12-10: the sentence names more than one place: these two streets also meet 72 m away (calcity::2810#-2811); withdrawn in review: flagged: the sentence names more than one place: these two streets also meet 72 m away (calcity::2810#-2811)
 2817,calcity::2818#2817,target_mask,The intersection of Quick Drive and Rusche Boulevard.,ok,sentence and outline answered right (needs-review queue)
 2840,calcity::2841#2840,target_mask,The intersection of Sally Avenue and Shaw Street.,,
 2843,calcity::2844#2843,target_mask,The intersection of Sandtrap Court and Windsong Street.,,
@@ -1045,7 +1045,7 @@ row,episode_id,shape,prompt,verdict,note
 3905,calcity::3906#3905,target_mask,"The house on the south side of Evergreen Avenue, between 81st Street and Mason Street, with a tan roof.",mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09); saved as the pin is wrong, so the pin lies outside the mask"
 3909,calcity::3910#3909,target_mask,"The store on the north side of Village Parkway, on the block east of Lakeview Drive.",,
 3934,calcity::3935#3934,object 3224,"The house on the east side of 86th Street, on the block north of Willow Avenue.",drop,omitted from the capacity study (needs-review queue): flagged: the generator pinned the wrong house: the linked footprint is one house off the one the sentence names; the reviewer's mask sits on the right house but the build keeps the link
-3966,calcity::3967#3966,target_mask,"The house on the south side of Trumbull Street, on the block north of Everett Drive.",,flagged by the reviewer on 2026-11-24: sentence does not match the location
+3966,calcity::3967#3966,target_mask,"The house on the south side of Trumbull Street, on the block north of Everett Drive.",drop,flagged by the reviewer on 2026-11-24: sentence does not match the location; withdrawn in review: flagged: sentence does not match the location
 3970,calcity::3971#3970,target_mask,"The house on Trumbull Street, between Darrow Drive and Calhoun Drive.",mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09)"
 3987,calcity::3988#3987,target_mask,"The building just east of the first house on the north side of Fir Avenue, counting east from 90th Street.",,
 3998,calcity::3999#3998,target_mask,"The house on the west side of 79th Street, on the block south of Jimson Avenue, with a tan roof.",,
@@ -1095,7 +1095,7 @@ row,episode_id,shape,prompt,verdict,note
 4496,calcity::4497#4496,object 1625,"The house on the west side of Sauguaro Street, on the block north of Jasmine Avenue.",drop,omitted from the capacity study (needs-review queue): flagged: the generator pinned the wrong house: the linked footprint is one house off the one the sentence names; the reviewer's mask sits on the right house but the build keeps the link
 4504,calcity::4505#4504,target_mask,"The house on the south side of Landis Drive, on the block west of 72nd Street.",,
 4505,calcity::4506#4505,target_mask,"The second house on the north side of Darrow Drive, counting east from Margery Avenue.",mask,"mask redrawn by the reviewer and copied into calcity.json (visual-ordinals review, dashboard ground_truth.json sidecar of 2026-12-09)"
-4512,calcity::4513#4512,target_mask,"The house on the south side of Landis Drive, on the block east of 72nd Street, facing south.",,flagged by the reviewer on 2026-11-24: sentence does not name location
+4512,calcity::4513#4512,target_mask,"The house on the south side of Landis Drive, on the block east of 72nd Street, facing south.",drop,flagged by the reviewer on 2026-11-24: sentence does not name location; withdrawn in review: flagged: sentence does not name location
 4519,calcity::4520#4519,target_mask,"The building next to the first house on the south side of Landis Drive, counting west from Hugo Way.",,
 4531,calcity::4532#4531,target_mask,"The building just northeast of the first house on the south side of Landis Drive, counting west from Hugo Way.",drop,omitted from the capacity study (needs-review queue): flagged: the sentence does not name the pinned place; answered wrong in review sheet layered_second_batch
 4544,calcity::4545#4544,object 2672,"The house on Medio Street, on the block north of Ironwood Avenue.",drop,omitted from the capacity study (needs-review queue): flagged: the generator pinned the wrong house: the linked footprint is one house off the one the sentence names; the reviewer's mask sits on the right house but the build keeps the link
